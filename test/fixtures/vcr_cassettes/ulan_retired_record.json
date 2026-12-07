@@ -1,0 +1,91 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "http://vocab.getty.edu/ulan/500461126",
+      "headers": {
+        "accept": "application/ld+json",
+        "accept-encoding": "gzip",
+        "user-agent": "Authoritex/3.3.2 (https://github.com/nulib/authoritex; contact: repository@northwestern.edu) req/0.7.4 finch/0.23.0 mint/1.10.2"
+      },
+      "request_body": "",
+      "method": "get"
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "",
+      "headers": {
+        "location": "https://vocab.getty.edu:443/ulan/500461126",
+        "date": "Mon, 07 Dec 2026 23:35:43 GMT",
+        "server": "envoy",
+        "content-length": "0"
+      },
+      "status_code": 301
+    }
+  },
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://vocab.getty.edu/ulan/500461126",
+      "headers": {
+        "accept": "application/ld+json",
+        "accept-encoding": "gzip",
+        "user-agent": "Authoritex/3.3.2 (https://github.com/nulib/authoritex; contact: repository@northwestern.edu) req/0.7.4 finch/0.23.0 mint/1.10.2"
+      },
+      "request_body": "",
+      "method": "get"
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "<html>\r\n<head><title>303 See Other</title></head>\r\n<body>\r\n<center><h1>303 See Other</h1></center>\r\n<hr><center>nginx/1.30.8</center>\r\n</body>\r\n</html>\r\n",
+      "headers": {
+        "server": "envoy",
+        "date": "Mon, 07 Dec 2026 23:35:44 GMT",
+        "content-type": "text/html",
+        "content-length": "153",
+        "location": "https://vocab.getty.edu/ulan/500461126.json",
+        "vary": "Accept",
+        "access-control-allow-origin": "*",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-headers": "Content-Type",
+        "x-envoy-upstream-service-time": "0"
+      },
+      "status_code": 303
+    }
+  },
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://vocab.getty.edu/ulan/500461126.json",
+      "headers": {
+        "accept": "application/ld+json",
+        "accept-encoding": "gzip",
+        "user-agent": "Authoritex/3.3.2 (https://github.com/nulib/authoritex; contact: repository@northwestern.edu) req/0.7.4 finch/0.23.0 mint/1.10.2"
+      },
+      "request_body": "",
+      "method": "get"
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"errors\": [{\"status\": 404, \"title\": \"Record Not Found\", \"detail\": \"Unable to obtain matching record from database\"}]}",
+      "headers": {
+        "server": "envoy",
+        "date": "Mon, 07 Dec 2026 23:35:53 GMT",
+        "content-type": "application/json",
+        "content-length": "118",
+        "access-control-allow-origin": "*",
+        "x-lodgateway-capabilities": "JSON-LD: 'True', Subaddressing: 'True', Versioning: 'True'",
+        "cache-control": "no-cache",
+        "vary": "Accept-Encoding",
+        "x-envoy-upstream-service-time": "9575"
+      },
+      "status_code": 404
+    }
+  }
+]

@@ -66,7 +66,7 @@ defmodule Authoritex.LOC.Base do
           "https://id.loc.gov/#{path}",
           headers: [{"accept", "application/ld+json"}],
           params: [q: query, count: max_results, searchtype: "keyword"],
-          decoders: [json: &Jason.decode(&1, [keys: :atoms])]
+          decoders: [json: &Jason.decode(&1, keys: :atoms)]
         )
         |> case do
           {:ok, response} ->
@@ -94,8 +94,7 @@ defmodule Authoritex.LOC.Base do
                  variants:
                    ~x".//madsrdf:variantLabel/text()"ls
                    |> SweetXml.transform_by(&Enum.uniq/1),
-                 replaced_by:
-                   ~x".//madsrdf:useInstead/@rdf:resource"s
+                 replaced_by: ~x".//madsrdf:useInstead/@rdf:resource"s
                )
                |> add_related()
                |> ensure_labels()}
@@ -143,11 +142,14 @@ defmodule Authoritex.LOC.Base do
         end)
       end
 
-      defp ensure_labels(%{label: "", qualified_label: "", variants: [v|_]} = record) do
+      defp ensure_labels(%{label: "", qualified_label: "", variants: [v | _]} = record) do
         Map.put(record, :qualified_label, v)
         |> ensure_labels()
       end
-      defp ensure_labels(%{label: "", qualified_label: ql} = record), do: Map.put(record, :label, ql)
+
+      defp ensure_labels(%{label: "", qualified_label: ql} = record),
+        do: Map.put(record, :label, ql)
+
       defp ensure_labels(record), do: record
     end
   end

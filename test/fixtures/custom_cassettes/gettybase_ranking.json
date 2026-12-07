@@ -1,0 +1,14 @@
+[
+  {
+    "request": {
+      "url": "~r/^https:\\/\\/services\\.getty\\.edu\\/vocab\\/reconcile\\/\\?/"
+    },
+    "response": {
+      "status_code": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"q0\": {\"result\": [{\"id\": \"base/3\", \"name\": \"Other Chicago\", \"score\": 20.0, \"match\": false}, {\"id\": \"base/1\", \"name\": \"Chicago River\", \"score\": 15.0, \"match\": false}, {\"id\": \"base/2\", \"name\": \"Chicago\", \"score\": 10.0, \"match\": false}, {\"id\": \"base/4\", \"name\": \"Chicago Heights\", \"score\": 18.0, \"match\": false}]}}"
+    }
+  }
+]
