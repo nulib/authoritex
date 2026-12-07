@@ -1,0 +1,26 @@
+[
+  {
+    "request": {
+      "url": "~r/^https:\\/\\/data\\.getty\\.edu\\/vocab\\/sparql\\?.*queryTimeout/"
+    },
+    "response": {
+      "status_code": 500,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"errors\": [{\"status\": 500, \"title\": \"HTTPError\", \"detail\": \"b'{\\\"detailedMessage\\\":\\\"Operation terminated (deadline exceeded)\\\",\\\"code\\\":\\\"TimeLimitExceededException\\\"}'\"}]}"
+    }
+  },
+  {
+    "request": {
+      "url": "~r/^https:\\/\\/data\\.getty\\.edu\\/vocab\\/sparql\\?/"
+    },
+    "response": {
+      "status_code": 200,
+      "headers": {
+        "Content-Type": "application/sparql-results+json"
+      },
+      "body": "{\"head\": {\"vars\": [\"s\", \"name\"]}, \"results\": {\"bindings\": []}}"
+    }
+  }
+]

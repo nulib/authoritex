@@ -18,5 +18,5 @@ defmodule Authoritex.Getty.TGNTest do
       variants: []
     ],
     search_result_term: "chicago river",
-    search_count_term: "chicago"
+    search_count_term: "mountai"
 end

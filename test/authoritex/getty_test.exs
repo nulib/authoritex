@@ -15,8 +15,8 @@ defmodule Authoritex.GettyTest do
       hint: "Union List of Artist Names",
       variants: []
     ],
-    search_result_term: "modern",
-    search_count_term: "modern"
+    search_result_term: "museum of modern art",
+    search_count_term: "charl"
 
   describe "delegate" do
     test "fetch authority-specific URIs" do
@@ -28,7 +28,18 @@ defmodule Authoritex.GettyTest do
                     label: "dollars (paper money)",
                     qualified_label: "dollars (paper money)",
                     hint: nil,
-                    variants: ["dollar (paper money)", "dollar bills", "dollar bill", "Dollars"],
+                    variants: [
+                      "美元",
+                      "mei yuan",
+                      "měi yuán",
+                      "mei yüan",
+                      "Dollar",
+                      "dollars (papiergeld)",
+                      "Dollars",
+                      "dollar (paper money)",
+                      "dollar bills",
+                      "dollar bill"
+                    ],
                     related: []
                   }}
 
@@ -39,7 +50,8 @@ defmodule Authoritex.GettyTest do
                     label: "Chicago River",
                     qualified_label: "Chicago River (Cook, Illinois, United States)",
                     hint: "Cook, Illinois, United States",
-                    variants: []
+                    variants: [],
+                    related: []
                   }}
 
         assert Getty.fetch("http://vocab.getty.edu/ulan/500447664") ==
@@ -49,7 +61,7 @@ defmodule Authoritex.GettyTest do
                     label: "Palmer, Potter",
                     qualified_label: "Palmer, Potter (American businessman, 1826-1902)",
                     hint: "American businessman, 1826-1902",
-                    variants: ["Potter Palmer", "P. Palmer"],
+                    variants: ["Potter Palmer"],
                     related: []
                   }}
       end

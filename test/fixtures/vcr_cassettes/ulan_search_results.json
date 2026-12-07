@@ -3,11 +3,11 @@
     "request": {
       "options": [],
       "body": "",
-      "url": "https://vocab.getty.edu/sparql.xml?query=SELECT+DISTINCT+%3Fs+%3Fname+%3Fhint+%7B+%3Fs+a+skos%3AConcept%3B+luc%3Aterm+%22potter+palmer%22+%3B+skos%3AinScheme+%3Chttp%3A%2F%2Fvocab.getty.edu%2Fulan%2F%3E+%3B+gvp%3AprefLabelGVP+%5Bskosxl%3AliteralForm+%3Fname%5D+%3B+foaf%3Afocus%2Fgvp%3AbiographyPreferred+%5Bschema%3Adescription+%3Fhint%5D+%3B+skos%3AaltLabel+%3Falt+.+FILTER+%28%28regex%28%3Fname%2C+%22potter%22%2C+%22i%22%29+%7C%7C+regex%28%3Falt%2C+%22potter%22%2C+%22i%22%29%29+%26%26+%28regex%28%3Fname%2C+%22palmer%22%2C+%22i%22%29+%7C%7C+regex%28%3Falt%2C+%22palmer%22%2C+%22i%22%29%29%29+.+%7D+ORDER+BY+DESC%28IF%28REGEX%28%3Fname%2C+%22%5Epotter+palmer%24%22%2C+%22i%22%29%2C+2%2C+IF%28REGEX%28%3Fname%2C+%22%5Epotter+palmer%22%2C+%22i%22%29%2C+1%2C+0%29%29%29+LIMIT+30",
+      "url": "https://data.getty.edu/vocab/sparql?query=PREFIX+crm%3A+%3Chttp%3A%2F%2Fwww.cidoc-crm.org%2Fcidoc-crm%2F%3E+PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E+PREFIX+hint%3A+%3Chttp%3A%2F%2Faws.amazon.com%2Fneptune%2Fvocab%2Fv01%2FQueryHints%23%3E+SELECT+DISTINCT+%3Fs+%3Fname+WHERE+%7B+VALUES+%3Fq+%7B+%22potter+palmer%22+%22Potter+palmer%22+%22Potter+Palmer%22+%22Palmer%2C+Potter%22+%7D+%3Fn+crm%3AP190_has_symbolic_content+%3Fq+.+%3Fs+crm%3AP1_is_identified_by+%3Fn+%3B+rdfs%3Alabel+%3Fname+.+%7B+%3Fs+a+crm%3AE21_Person+%7D+UNION+%7B+%3Fs+a+crm%3AE74_Group+%7D+FILTER%28STRSTARTS%28STR%28%3Fs%29%2C+%22http%3A%2F%2Fvocab.getty.edu%2Fulan%2F%22%29%29+%7D+LIMIT+30",
       "headers": {
-        "accept": "application/sparql-results+xml;charset=UTF-8",
+        "accept": "application/sparql-results+json",
         "accept-encoding": "gzip",
-        "user-agent": "Authoritex/3.2.0 (https://github.com/nulib/authoritex; contact: repository@northwestern.edu) req/0.7.3 finch/0.23.0 mint/1.9.3"
+        "user-agent": "Authoritex/3.3.2 (https://github.com/nulib/authoritex; contact: repository@northwestern.edu) req/0.7.4 finch/0.23.0 mint/1.10.2"
       },
       "request_body": "",
       "method": "get"
@@ -15,17 +15,48 @@
     "response": {
       "binary": false,
       "type": "ok",
-      "body": "<?xml version='1.0' encoding='UTF-8'?>\n<sparql xmlns='http://www.w3.org/2005/sparql-results#'>\n\t<head>\n\t\t<variable name='s'/>\n\t\t<variable name='name'/>\n\t\t<variable name='hint'/>\n\t</head>\n\t<results>\n\t\t<result>\n\t\t\t<binding name='s'>\n\t\t\t\t<uri>http://vocab.getty.edu/ulan/500447664</uri>\n\t\t\t</binding>\n\t\t\t<binding name='name'>\n\t\t\t\t<literal>Palmer, Potter</literal>\n\t\t\t</binding>\n\t\t\t<binding name='hint'>\n\t\t\t\t<literal>American businessman, 1826-1902</literal>\n\t\t\t</binding>\n\t\t</result>\n\t\t<result>\n\t\t\t<binding name='s'>\n\t\t\t\t<uri>http://vocab.getty.edu/ulan/500323640</uri>\n\t\t\t</binding>\n\t\t\t<binding name='name'>\n\t\t\t\t<literal>Palmer, Bertha Honoré</literal>\n\t\t\t</binding>\n\t\t\t<binding name='hint'>\n\t\t\t\t<literal>American collector and exhibition organizer, 1849-1918</literal>\n\t\t\t</binding>\n\t\t</result>\n\t</results>\n</sparql>\n",
+      "body": "{\n  \"head\" : {\n    \"vars\" : [ \"s\", \"name\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/ulan/500447664\"\n      },\n      \"name\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Palmer, Potter\"\n      }\n    } ]\n  }\n}",
       "headers": {
-        "date": "Wed, 26 Aug 2026 15:36:03 GMT",
-        "content-type": "application/sparql-results+xml;charset=utf-8",
-        "transfer-encoding": "chunked",
-        "connection": "keep-alive",
-        "server": "nginx/1.29.8",
+        "server": "envoy",
+        "date": "Mon, 07 Dec 2026 22:58:01 GMT",
+        "content-type": "application/sparql-results+json",
+        "content-length": "292",
+        "x-lodgateway-capabilities": "JSON-LD: 'True', Subaddressing: 'True', Versioning: 'True'",
+        "cache-control": "no-cache",
+        "vary": "Accept-Encoding",
         "access-control-allow-origin": "*",
-        "link": "<http://opendatacommons.org/licenses/by/1.0/>; rel=\"license\"",
-        "content-disposition": "attachment; filename=\"sparql.xml\"",
-        "content-language": "en"
+        "x-envoy-upstream-service-time": "73"
+      },
+      "status_code": 200
+    }
+  },
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://data.getty.edu/vocab/sparql?query=PREFIX+crm%3A+%3Chttp%3A%2F%2Fwww.cidoc-crm.org%2Fcidoc-crm%2F%3E+PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E+PREFIX+hint%3A+%3Chttp%3A%2F%2Faws.amazon.com%2Fneptune%2Fvocab%2Fv01%2FQueryHints%23%3E+SELECT+%3Fs+%3Fbio+WHERE+%7B+VALUES+%3Fs+%7B+%3Chttp%3A%2F%2Fvocab.getty.edu%2Fulan%2F500447664%3E+%7D+%3Fs+crm%3AP67i_is_referred_to_by+%3Fb+.+%3Fb+crm%3AP2_has_type+%3Chttp%3A%2F%2Fvocab.getty.edu%2Faat%2F300460396%3E+%3B+crm%3AP190_has_symbolic_content+%3Fbio+.+%7D",
+      "headers": {
+        "accept": "application/sparql-results+json",
+        "accept-encoding": "gzip",
+        "user-agent": "Authoritex/3.3.2 (https://github.com/nulib/authoritex; contact: repository@northwestern.edu) req/0.7.4 finch/0.23.0 mint/1.10.2"
+      },
+      "request_body": "",
+      "method": "get"
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\n  \"head\" : {\n    \"vars\" : [ \"s\", \"bio\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/ulan/500447664\"\n      },\n      \"bio\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"American businessman, 1826-1902\"\n      }\n    } ]\n  }\n}",
+      "headers": {
+        "server": "envoy",
+        "date": "Mon, 07 Dec 2026 22:58:02 GMT",
+        "content-type": "application/sparql-results+json",
+        "content-length": "307",
+        "x-lodgateway-capabilities": "JSON-LD: 'True', Subaddressing: 'True', Versioning: 'True'",
+        "cache-control": "no-cache",
+        "vary": "Accept-Encoding",
+        "access-control-allow-origin": "*",
+        "x-envoy-upstream-service-time": "103"
       },
       "status_code": 200
     }

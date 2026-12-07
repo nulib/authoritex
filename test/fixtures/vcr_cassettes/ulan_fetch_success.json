@@ -3,11 +3,11 @@
     "request": {
       "options": [],
       "body": "",
-      "url": "https://vocab.getty.edu/sparql.xml?query=SELECT+DISTINCT+%3Fs+%3Fname+%3Fhint+%3FreplacedBy+%28group_concat%28%3Falt%3B+separator%3D%22%7C%22%29+AS+%3Fvariants%29+%7B+BIND%28%3Chttp%3A%2F%2Fvocab.getty.edu%2Fulan%2F500447664%3E+as+%3Fs%29+OPTIONAL+%7B%3Fs+gvp%3AprefLabelGVP+%5Bskosxl%3AliteralForm+%3FprefLabel%5D%7D+OPTIONAL+%7B%3Fs+foaf%3Afocus%2Fgvp%3AbiographyPreferred+%5Bschema%3Adescription+%3Fhint%5D%7D+OPTIONAL+%7B+%3Fs+dcterms%3AisReplacedBy+%3FreplacedBy+.+%3Fs+rdfs%3Alabel+%3FobsoleteLabel+%7D+OPTIONAL+%7B%3Fs+xl%3AaltLabel%2Fxl%3AliteralForm+%3Falt%7D+BIND%28COALESCE%28%3FprefLabel%2C+%3FobsoleteLabel%29+AS+%3Fname%29+%7D+GROUP+BY+%3Fs+%3Fname+%3Fhint+%3FreplacedBy+LIMIT+1",
+      "url": "https://vocab.getty.edu/ulan/500447664.json",
       "headers": {
-        "accept": "application/sparql-results+xml;charset=UTF-8",
+        "accept": "application/ld+json",
         "accept-encoding": "gzip",
-        "user-agent": "Authoritex/3.2.0 (https://github.com/nulib/authoritex; contact: repository@northwestern.edu) req/0.7.3 finch/0.23.0 mint/1.9.3"
+        "user-agent": "Authoritex/3.3.2 (https://github.com/nulib/authoritex; contact: repository@northwestern.edu) req/0.7.4 finch/0.23.0 mint/1.10.2"
       },
       "request_body": "",
       "method": "get"
@@ -15,19 +15,80 @@
     "response": {
       "binary": false,
       "type": "ok",
-      "body": "<?xml version='1.0' encoding='UTF-8'?>\n<sparql xmlns='http://www.w3.org/2005/sparql-results#'>\n\t<head>\n\t\t<variable name='s'/>\n\t\t<variable name='name'/>\n\t\t<variable name='hint'/>\n\t\t<variable name='replacedBy'/>\n\t\t<variable name='variants'/>\n\t</head>\n\t<results>\n\t\t<result>\n\t\t\t<binding name='s'>\n\t\t\t\t<uri>http://vocab.getty.edu/ulan/500447664</uri>\n\t\t\t</binding>\n\t\t\t<binding name='name'>\n\t\t\t\t<literal>Palmer, Potter</literal>\n\t\t\t</binding>\n\t\t\t<binding name='hint'>\n\t\t\t\t<literal>American businessman, 1826-1902</literal>\n\t\t\t</binding>\n\t\t\t<binding name='variants'>\n\t\t\t\t<literal>Potter Palmer|P. Palmer</literal>\n\t\t\t</binding>\n\t\t</result>\n\t</results>\n</sparql>\n",
+      "body": "{\"@context\":[\"https://linked.art/ns/v1/linked-art.json\",{\"gvp\":\"http://vocab.getty.edu/ontology#\"}],\"_label\":\"Palmer, Potter\",\"attributed_by\":[],\"born\":{\"timespan\":{\"begin_of_the_begin\":\"1826-01-01T00:00:00\",\"end_of_the_end\":\"1826-12-31T23:59:59\",\"type\":\"TimeSpan\"},\"took_place_at\":[{\"_label\":\"Albany\",\"id\":\"http://vocab.getty.edu/tgn/1002139\",\"type\":\"Place\"}],\"type\":\"Birth\"},\"carried_out\":[{\"_label\":\"active (professional function)\",\"classified_as\":[{\"_label\":\"active (professional function)\",\"id\":\"http://vocab.getty.edu/aat/300393177\",\"type\":\"Type\"}],\"took_place_at\":[{\"_label\":\"Chicago\",\"id\":\"http://vocab.getty.edu/tgn/7013596\",\"type\":\"Place\"}],\"type\":\"Activity\"}],\"classified_as\":[{\"_label\":\"American (North American)\",\"attributed_by\":[{\"assigned\":[{\"_label\":\"preferred nationality\",\"id\":\"http://vocab.getty.edu/aat/300460428\",\"type\":\"Type\"}],\"assigned_property\":\"classified_as\",\"type\":\"AttributeAssignment\"}],\"classified_as\":[{\"_label\":\"nationality\",\"id\":\"http://vocab.getty.edu/aat/300379842\",\"type\":\"Type\"}],\"id\":\"http://vocab.getty.edu/aat/300107956\",\"type\":\"Type\"},{\"_label\":\"people (agents)\",\"id\":\"http://vocab.getty.edu/aat/300024979\",\"type\":\"Type\"},{\"_label\":\"male\",\"classified_as\":[{\"_label\":\"sex role\",\"id\":\"http://vocab.getty.edu/aat/300055147\",\"type\":\"Type\"}],\"id\":\"http://vocab.getty.edu/aat/300189559\",\"type\":\"Type\"},{\"_label\":\"owners\",\"classified_as\":[{\"_label\":\"roles\",\"id\":\"http://vocab.getty.edu/aat/300435108\",\"type\":\"Type\"}],\"id\":\"http://vocab.getty.edu/aat/300203630\",\"type\":\"Type\"},{\"_label\":\"businessmen\",\"attributed_by\":[{\"assigned\":[{\"_label\":\"preferred roles\",\"id\":\"http://vocab.getty.edu/aat/300460387\",\"type\":\"Type\"}],\"assigned_property\":\"classified_as\",\"type\":\"AttributeAssignment\"}],\"classified_as\":[{\"_label\":\"roles\",\"id\":\"http://vocab.getty.edu/aat/300435108\",\"type\":\"Type\"}],\"id\":\"http://vocab.getty.edu/aat/300025210\",\"type\":\"Type\"}],\"died\":{\"timespan\":{\"begin_of_the_begin\":\"1902-01-01T00:00:00\",\"end_of_the_end\":\"1902-12-31T23:59:59\",\"type\":\"TimeSpan\"},\"type\":\"Death\"},\"id\":\"https://data.getty.edu/vocab/ulan/500447664\",\"identified_by\":[{\"classified_as\":[{\"_label\":\"Getty Vocabularies Identifier\",\"id\":\"http://vocab.getty.edu/aat/300404629\",\"type\":\"Type\"}],\"content\":500447664,\"id\":\"http://vocab.getty.edu/ulan/500447664\",\"type\":\"Identifier\"},{\"attributed_by\":{\"assigned\":[{\"_label\":\"preferred term\",\"id\":\"http://vocab.getty.edu/aat/300404670\",\"type\":\"Type\"}],\"assigned_property\":\"classified_as\",\"id\":\"http://vocab.getty.edu/ulan/term/500447664#preferred-term-assignment\",\"influenced_by\":[{\"_label\":\"Getty Provenance Index, The Getty Center (Los Angeles, California)\",\"content\":\"Getty Provenance Index, The Getty Center (Los Angeles, California)\",\"id\":\"http://vocab.getty.edu/contributor/10000011\",\"type\":\"Group\"}],\"type\":\"AttributeAssignment\"},\"classified_as\":[{\"_label\":\"preferred term\",\"id\":\"http://vocab.getty.edu/aat/300404670\"}],\"content\":\"Palmer, Potter\",\"id\":\"http://vocab.getty.edu/ulan/name/1501129579\",\"referred_to_by\":[{\"classified_as\":[{\"_label\":\"primary sources\",\"id\":\"http://vocab.getty.edu/aat/300311936\",\"type\":\"Type\"}],\"content\":\"Provenance Index Databases. Los Angeles: Getty Research Institute, 1985-.\",\"id\":\"http://vocab.getty.edu/source/ulan/2100043316\",\"type\":\"LinguisticObject\"},{\"classified_as\":[{\"_label\":\"contributors\",\"id\":\"http://vocab.getty.edu/aat/300403974\",\"type\":\"Type\"}],\"content\":\"Getty Provenance Index, The Getty Center (Los Angeles, California)\",\"id\":\"http://vocab.getty.edu/contributor/10000011\",\"type\":\"Group\"}],\"type\":\"Name\"},{\"content\":\"Potter Palmer\",\"id\":\"http://vocab.getty.edu/ulan/name/1501129581\",\"referred_to_by\":[{\"classified_as\":[{\"_label\":\"primary sources\",\"id\":\"http://vocab.getty.edu/aat/300311936\",\"type\":\"Type\"}],\"content\":\"Provenance Index Databases. Los Angeles: Getty Research Institute, 1985-.\",\"id\":\"http://vocab.getty.edu/source/ulan/2100043316\",\"type\":\"LinguisticObject\"},{\"classified_as\":[{\"_label\":\"contributors\",\"id\":\"http://vocab.getty.edu/aat/300403974\",\"type\":\"Type\"}],\"content\":\"Getty Provenance Index, The Getty Center (Los Angeles, California)\",\"id\":\"http://vocab.getty.edu/contributor/10000011\",\"type\":\"Group\"},{\"classified_as\":[{\"_label\":\"contributors\",\"id\":\"http://vocab.getty.edu/aat/300403974\",\"type\":\"Type\"}],\"content\":\"Getty Vocabulary Program\",\"id\":\"http://vocab.getty.edu/contributor/10000000\",\"type\":\"Group\"}],\"type\":\"Name\"}],\"referred_to_by\":[{\"classified_as\":[{\"_label\":\"primary sources\",\"id\":\"http://vocab.getty.edu/aat/300311936\",\"type\":\"Type\"}],\"content\":\"NY Times obit.\",\"id\":\"http://vocab.getty.edu/source/ulan/2100000123\",\"type\":\"LinguisticObject\"},{\"classified_as\":[{\"_label\":\"primary sources\",\"id\":\"http://vocab.getty.edu/aat/300311936\",\"type\":\"Type\"}],\"content\":\"pbs.org\",\"id\":\"http://vocab.getty.edu/source/ulan/2100166420\",\"type\":\"LinguisticObject\"},{\"classified_as\":[{\"_label\":\"primary sources\",\"id\":\"http://vocab.getty.edu/aat/300311936\",\"type\":\"Type\"}],\"content\":\"Encyclopedia Brittanica\",\"id\":\"http://vocab.getty.edu/source/ulan/2100166421\",\"type\":\"LinguisticObject\"},{\"classified_as\":[{\"_label\":\"contributors\",\"id\":\"http://vocab.getty.edu/aat/300403974\",\"type\":\"Type\"}],\"content\":\"Getty Provenance Index, The Getty Center (Los Angeles, California)\",\"id\":\"http://vocab.getty.edu/contributor/10000011\",\"type\":\"Group\"},{\"classified_as\":[{\"_label\":\"contributors\",\"id\":\"http://vocab.getty.edu/aat/300403974\",\"type\":\"Type\"}],\"content\":\"Getty Vocabulary Program\",\"id\":\"http://vocab.getty.edu/contributor/10000000\",\"type\":\"Group\"},{\"classified_as\":[{\"_label\":\"biographies (literary genre)\",\"id\":\"http://vocab.getty.edu/aat/300080102\",\"type\":\"Type\"},{\"_label\":\"preferred biography\",\"id\":\"http://vocab.getty.edu/aat/300460396\",\"type\":\"Type\"}],\"content\":\"American businessman, 1826-1902\",\"id\":\"http://vocab.getty.edu/ulan/biography/59187310-ad94-4265-8429-f94ddcd444c7\",\"referred_to_by\":[{\"classified_as\":[{\"_label\":\"contributors\",\"id\":\"http://vocab.getty.edu/aat/300403974\",\"type\":\"Type\"}],\"content\":\"Getty Vocabulary Program\",\"id\":\"http://vocab.getty.edu/contributor/10000000\",\"type\":\"Group\"}],\"type\":\"LinguisticObject\"},{\"classified_as\":[{\"_label\":\"biographies (literary genre)\",\"id\":\"http://vocab.getty.edu/aat/300080102\",\"type\":\"Type\"}],\"content\":\"American owner, 1826-1902\",\"id\":\"http://vocab.getty.edu/ulan/biography/20350b5a-c9ac-4579-ae52-aa9d5281bdc2\",\"referred_to_by\":[{\"classified_as\":[{\"_label\":\"contributors\",\"id\":\"http://vocab.getty.edu/aat/300403974\",\"type\":\"Type\"}],\"content\":\"Getty Provenance Index, The Getty Center (Los Angeles, California)\",\"id\":\"http://vocab.getty.edu/contributor/10000011\",\"type\":\"Group\"}],\"type\":\"LinguisticObject\"}],\"type\":\"Person\"}\n",
       "headers": {
-        "date": "Wed, 26 Aug 2026 15:36:04 GMT",
-        "content-type": "application/sparql-results+xml;charset=utf-8",
-        "transfer-encoding": "chunked",
-        "connection": "keep-alive",
-        "server": "nginx/1.29.8",
+        "server": "envoy",
+        "date": "Mon, 07 Dec 2026 22:58:00 GMT",
+        "content-type": "application/ld+json;charset=UTF-8",
+        "content-length": "6608",
+        "last-modified": "2026-12-02T13:44:37",
+        "etag": "\"a5a3e69ca1a03c28da76314f1db4e28ffc3b4c1859880971d7265797c7db741c\"",
+        "link": "<https://data.getty.edu/vocab/-tm-/ulan/500447664>; rel=\"timemap\"; type=\"application/link-format\" , <https://data.getty.edu/vocab/-tm-/ulan/500447664>; rel=\"timemap\"; type=\"application/json\" , <https://data.getty.edu/vocab/ulan/500447664>; rel=\"original timegate\" , <https://data.getty.edu/vocab/ulan/500447664?_mediatype=application/ld%2Bjson>;rel=\"canonical\";type=\"application/ld+json\"",
+        "vary": "accept-datetime, Accept-Encoding",
+        "x-lodgateway-capabilities": "JSON-LD: 'True', Subaddressing: 'True', Versioning: 'True'",
+        "cache-control": "no-cache",
         "access-control-allow-origin": "*",
-        "link": "<http://opendatacommons.org/licenses/by/1.0/>; rel=\"license\"",
-        "content-disposition": "attachment; filename=\"sparql.xml\"",
-        "content-language": "en"
+        "x-envoy-upstream-service-time": "2736"
       },
       "status_code": 200
+    }
+  },
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://vocab.getty.edu/ulan/500447664",
+      "headers": {
+        "accept": "application/ld+json",
+        "accept-encoding": "gzip",
+        "user-agent": "Authoritex/3.3.2 (https://github.com/nulib/authoritex; contact: repository@northwestern.edu) req/0.7.4 finch/0.23.0 mint/1.10.2"
+      },
+      "request_body": "",
+      "method": "get"
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "<html>\r\n<head><title>303 See Other</title></head>\r\n<body>\r\n<center><h1>303 See Other</h1></center>\r\n<hr><center>nginx/1.30.8</center>\r\n</body>\r\n</html>\r\n",
+      "headers": {
+        "server": "envoy",
+        "date": "Mon, 07 Dec 2026 22:57:57 GMT",
+        "content-type": "text/html",
+        "content-length": "153",
+        "location": "https://vocab.getty.edu/ulan/500447664.json",
+        "vary": "Accept",
+        "access-control-allow-origin": "*",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-headers": "Content-Type",
+        "x-envoy-upstream-service-time": "0"
+      },
+      "status_code": 303
+    }
+  },
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "http://vocab.getty.edu/ulan/500447664",
+      "headers": {
+        "accept": "application/ld+json",
+        "accept-encoding": "gzip",
+        "user-agent": "Authoritex/3.3.2 (https://github.com/nulib/authoritex; contact: repository@northwestern.edu) req/0.7.4 finch/0.23.0 mint/1.10.2"
+      },
+      "request_body": "",
+      "method": "get"
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "",
+      "headers": {
+        "location": "https://vocab.getty.edu:443/ulan/500447664",
+        "date": "Mon, 07 Dec 2026 22:57:57 GMT",
+        "server": "envoy",
+        "content-length": "0"
+      },
+      "status_code": 301
     }
   }
 ]

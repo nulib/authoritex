@@ -3,11 +3,11 @@
     "request": {
       "options": [],
       "body": "",
-      "url": "https://vocab.getty.edu/sparql.xml?query=SELECT+DISTINCT+%3Fs+%3Fname+%3Fhint+%3FreplacedBy+%28group_concat%28%3Falt%3B+separator%3D%22%7C%22%29+AS+%3Fvariants%29+%7B+BIND%28%3Chttp%3A%2F%2Fvocab.getty.edu%2Ftgn%2F2236134%3E+as+%3Fs%29+OPTIONAL+%7B%3Fs+gvp%3AprefLabelGVP%2Fxl%3AliteralForm+%3FprefLabel%7D+OPTIONAL+%7B%3Fs+gvp%3AparentString+%3Fhint%7D+OPTIONAL+%7B+%3Fs+dcterms%3AisReplacedBy+%3FreplacedBy+.+%3Fs+rdfs%3Alabel+%3FobsoleteLabel+%7D+OPTIONAL+%7B%3Fs+xl%3AaltLabel%2Fxl%3AliteralForm+%3Falt%7D+BIND%28COALESCE%28%3FprefLabel%2C+%3FobsoleteLabel%29+AS+%3Fname%29+%7D+GROUP+BY+%3Fs+%3Fname+%3Fhint+%3FreplacedBy+LIMIT+1",
+      "url": "https://data.getty.edu/vocab/sparql?query=PREFIX+crm%3A+%3Chttp%3A%2F%2Fwww.cidoc-crm.org%2Fcidoc-crm%2F%3E+PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E+PREFIX+hint%3A+%3Chttp%3A%2F%2Faws.amazon.com%2Fneptune%2Fvocab%2Fv01%2FQueryHints%23%3E+SELECT+DISTINCT+%3Fc+%3Fp+%3Flabel+%3Fpreferred+WHERE+%7B+VALUES+%3Fr+%7B+%3Chttp%3A%2F%2Fvocab.getty.edu%2Ftgn%2F2236134%3E+%7D+%3Fr+crm%3AP89_falls_within%2A+%3Fc+.+%3Fc+crm%3AP89_falls_within+%3Fp+.+%3Fp+rdfs%3Alabel+%3Flabel+.+BIND%28EXISTS+%7B+%3Fp+crm%3AP2_has_type+%3Chttp%3A%2F%2Fvocab.getty.edu%2Faat%2F300449152%3E+%7D+AS+%3Fpreferred%29+%7D",
       "headers": {
-        "accept": "application/sparql-results+xml;charset=UTF-8",
+        "accept": "application/sparql-results+json",
         "accept-encoding": "gzip",
-        "user-agent": "Authoritex/3.2.0 (https://github.com/nulib/authoritex; contact: repository@northwestern.edu) req/0.7.3 finch/0.23.0 mint/1.9.3"
+        "user-agent": "Authoritex/3.3.2 (https://github.com/nulib/authoritex; contact: repository@northwestern.edu) req/0.7.4 finch/0.23.0 mint/1.10.2"
       },
       "request_body": "",
       "method": "get"
@@ -15,19 +15,111 @@
     "response": {
       "binary": false,
       "type": "ok",
-      "body": "<?xml version='1.0' encoding='UTF-8'?>\n<sparql xmlns='http://www.w3.org/2005/sparql-results#'>\n\t<head>\n\t\t<variable name='s'/>\n\t\t<variable name='name'/>\n\t\t<variable name='hint'/>\n\t\t<variable name='replacedBy'/>\n\t\t<variable name='variants'/>\n\t</head>\n\t<results>\n\t\t<result>\n\t\t\t<binding name='s'>\n\t\t\t\t<uri>http://vocab.getty.edu/tgn/2236134</uri>\n\t\t\t</binding>\n\t\t\t<binding name='name'>\n\t\t\t\t<literal>Chicago River</literal>\n\t\t\t</binding>\n\t\t\t<binding name='hint'>\n\t\t\t\t<literal>Cook, Illinois, United States, North and Central America, World</literal>\n\t\t\t</binding>\n\t\t\t<binding name='variants'>\n\t\t\t\t<literal></literal>\n\t\t\t</binding>\n\t\t</result>\n\t</results>\n</sparql>\n",
+      "body": "{\n  \"head\" : {\n    \"vars\" : [ \"c\", \"p\", \"label\", \"preferred\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"c\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/tgn/7013649\"\n      },\n      \"p\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/tgn/7007251\"\n      },\n      \"label\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Illinois\"\n      },\n      \"preferred\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#boolean\",\n        \"type\" : \"literal\",\n        \"value\" : \"true\"\n      }\n    }, {\n      \"c\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/tgn/2236134\"\n      },\n      \"p\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/tgn/7013649\"\n      },\n      \"label\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Cook\"\n      },\n      \"preferred\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#boolean\",\n        \"type\" : \"literal\",\n        \"value\" : \"true\"\n      }\n    }, {\n      \"c\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/tgn/7012149\"\n      },\n      \"p\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/tgn/8725217\"\n      },\n      \"label\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"North American Free Trade Agreement\"\n      },\n      \"preferred\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#boolean\",\n        \"type\" : \"literal\",\n        \"value\" : \"false\"\n      }\n    }, {\n      \"c\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/tgn/7007251\"\n      },\n      \"p\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/tgn/7012149\"\n      },\n      \"label\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"United States\"\n      },\n      \"preferred\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#boolean\",\n        \"type\" : \"literal\",\n        \"value\" : \"true\"\n      }\n    }, {\n      \"c\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/tgn/7012149\"\n      },\n      \"p\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/tgn/1000001\"\n      },\n      \"label\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"North and Central America\"\n      },\n      \"preferred\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#boolean\",\n        \"type\" : \"literal\",\n        \"value\" : \"true\"\n      }\n    }, {\n      \"c\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/tgn/1000001\"\n      },\n      \"p\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/tgn/7029392\"\n      },\n      \"label\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"World\"\n      },\n      \"preferred\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#boolean\",\n        \"type\" : \"literal\",\n        \"value\" : \"true\"\n      }\n    }, {\n      \"c\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/tgn/8725217\"\n      },\n      \"p\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/tgn/1000001\"\n      },\n      \"label\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"North and Central America\"\n      },\n      \"preferred\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#boolean\",\n        \"type\" : \"literal\",\n        \"value\" : \"true\"\n      }\n    }, {\n      \"c\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/tgn/7029392\"\n      },\n      \"p\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/tgn/1000000\"\n      },\n      \"label\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Top of the TGN hierarchy\"\n      },\n      \"preferred\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#boolean\",\n        \"type\" : \"literal\",\n        \"value\" : \"true\"\n      }\n    } ]\n  }\n}",
       "headers": {
-        "date": "Wed, 26 Aug 2026 15:36:02 GMT",
-        "content-type": "application/sparql-results+xml;charset=utf-8",
-        "transfer-encoding": "chunked",
-        "connection": "keep-alive",
-        "server": "nginx/1.29.8",
+        "server": "envoy",
+        "date": "Mon, 07 Dec 2026 22:56:59 GMT",
+        "content-type": "application/sparql-results+json",
+        "content-length": "3745",
+        "x-lodgateway-capabilities": "JSON-LD: 'True', Subaddressing: 'True', Versioning: 'True'",
+        "cache-control": "no-cache",
+        "vary": "Accept-Encoding",
         "access-control-allow-origin": "*",
-        "link": "<http://opendatacommons.org/licenses/by/1.0/>; rel=\"license\"",
-        "content-disposition": "attachment; filename=\"sparql.xml\"",
-        "content-language": "en"
+        "x-envoy-upstream-service-time": "60"
       },
       "status_code": 200
+    }
+  },
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://vocab.getty.edu/tgn/2236134.json",
+      "headers": {
+        "accept": "application/ld+json",
+        "accept-encoding": "gzip",
+        "user-agent": "Authoritex/3.3.2 (https://github.com/nulib/authoritex; contact: repository@northwestern.edu) req/0.7.4 finch/0.23.0 mint/1.10.2"
+      },
+      "request_body": "",
+      "method": "get"
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"@context\":[\"https://linked.art/ns/v1/linked-art.json\",{\"gvp\":\"http://vocab.getty.edu/ontology#\"}],\"_label\":\"Chicago River\",\"attributed_by\":[],\"classified_as\":[{\"_label\":\"physical features\",\"id\":\"http://vocab.getty.edu/aat/300387105\",\"type\":\"Type\"},{\"_label\":\"rivers\",\"attributed_by\":[{\"assigned\":[{\"_label\":\"preferred place type\",\"id\":\"http://vocab.getty.edu/aat/300460407\",\"type\":\"Type\"}],\"assigned_property\":\"classified_as\",\"type\":\"AttributeAssignment\"}],\"classified_as\":[{\"_label\":\"place types\",\"id\":\"http://vocab.getty.edu/aat/300435109\",\"type\":\"Type\"}],\"id\":\"http://vocab.getty.edu/aat/300008707\",\"type\":\"Type\"}],\"defined_by\":\"POINT(-87.6 41.8833)\",\"id\":\"https://data.getty.edu/vocab/tgn/2236134\",\"identified_by\":[{\"classified_as\":[{\"_label\":\"Getty Vocabularies Identifier\",\"id\":\"http://vocab.getty.edu/aat/300404629\",\"type\":\"Type\"}],\"content\":2236134,\"id\":\"http://vocab.getty.edu/tgn/2236134\",\"type\":\"Identifier\"},{\"attributed_by\":{\"assigned\":[{\"_label\":\"preferred term\",\"id\":\"http://vocab.getty.edu/aat/300404670\",\"type\":\"Type\"}],\"assigned_property\":\"classified_as\",\"id\":\"http://vocab.getty.edu/tgn/term/2236134#preferred-term-assignment\",\"influenced_by\":[{\"_label\":\"Getty Vocabulary Program\",\"content\":\"Getty Vocabulary Program\",\"id\":\"http://vocab.getty.edu/contributor/10000000\",\"type\":\"Group\"}],\"type\":\"AttributeAssignment\"},\"classified_as\":[{\"_label\":\"preferred term\",\"id\":\"http://vocab.getty.edu/aat/300404670\",\"type\":\"Type\"}],\"content\":\"Chicago River\",\"id\":\"http://vocab.getty.edu/tgn/term/1010525184\",\"referred_to_by\":[{\"attributed_by\":{\"assigned\":[{\"classified_as\":[{\"_label\":\"citation\",\"id\":\"http://vocab.getty.edu/aat/300435423\",\"type\":\"Type\"}],\"content\":\"GNIS17003337\",\"type\":\"LiguisticObject\"}],\"assigned_property\":\"referred_to_by\",\"type\":\"AttributeAssignment\"},\"classified_as\":[{\"_label\":\"primary sources\",\"id\":\"http://vocab.getty.edu/aat/300311936\",\"type\":\"Type\"}],\"content\":\"United States Department of the Interior and U.S. Geological Survey (USGS). Geographic Names Information System Digital Gazetteer. Reston, Virginia: U.S. Geological Survey, 1994.\",\"id\":\"http://vocab.getty.edu/source/tgn/9006553\",\"type\":\"LinguisticObject\"},{\"classified_as\":[{\"_label\":\"contributors\",\"id\":\"http://vocab.getty.edu/aat/300403974\",\"type\":\"Type\"}],\"content\":\"Getty Vocabulary Program\",\"id\":\"http://vocab.getty.edu/contributor/10000000\",\"type\":\"Group\"}],\"type\":\"Name\"}],\"part_of\":[{\"_label\":\"Cook\",\"classified_as\":[{\"_label\":\"preferred parent\",\"id\":\"http://vocab.getty.edu/aat/300449152\",\"type\":\"Type\"}],\"id\":\"http://vocab.getty.edu/tgn/7013649\",\"type\":\"Place\"}],\"referred_to_by\":[{\"attributed_by\":{\"assigned\":[{\"classified_as\":[{\"_label\":\"citation\",\"id\":\"http://vocab.getty.edu/aat/300435423\",\"type\":\"Type\"}],\"content\":\"GNIS17003337\",\"type\":\"LiguisticObject\"}],\"assigned_property\":\"referred_to_by\",\"type\":\"AttributeAssignment\"},\"classified_as\":[{\"_label\":\"primary sources\",\"id\":\"http://vocab.getty.edu/aat/300311936\",\"type\":\"Type\"}],\"content\":\"United States Department of the Interior and U.S. Geological Survey (USGS). Geographic Names Information System Digital Gazetteer. Reston, Virginia: U.S. Geological Survey, 1994.\",\"id\":\"http://vocab.getty.edu/source/tgn/9006553\",\"type\":\"LinguisticObject\"},{\"classified_as\":[{\"_label\":\"contributors\",\"id\":\"http://vocab.getty.edu/aat/300403974\",\"type\":\"Type\"}],\"content\":\"Getty Vocabulary Program\",\"id\":\"http://vocab.getty.edu/contributor/10000000\",\"type\":\"Group\"}],\"type\":\"Place\"}\n",
+      "headers": {
+        "server": "envoy",
+        "date": "Mon, 07 Dec 2026 22:56:59 GMT",
+        "content-type": "application/ld+json;charset=UTF-8",
+        "content-length": "3434",
+        "last-modified": "2026-11-30T05:30:01",
+        "etag": "\"f3ff915efe590691c97a09af1b29a2776db30d246fd795b4c05e8256bc59ed61\"",
+        "link": "<https://data.getty.edu/vocab/-tm-/tgn/2236134>; rel=\"timemap\"; type=\"application/link-format\" , <https://data.getty.edu/vocab/-tm-/tgn/2236134>; rel=\"timemap\"; type=\"application/json\" , <https://data.getty.edu/vocab/tgn/2236134>; rel=\"original timegate\" , <https://data.getty.edu/vocab/tgn/2236134?_mediatype=application/ld%2Bjson>;rel=\"canonical\";type=\"application/ld+json\"",
+        "vary": "accept-datetime, Accept-Encoding",
+        "x-lodgateway-capabilities": "JSON-LD: 'True', Subaddressing: 'True', Versioning: 'True'",
+        "cache-control": "no-cache",
+        "access-control-allow-origin": "*",
+        "x-envoy-upstream-service-time": "199"
+      },
+      "status_code": 200
+    }
+  },
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://vocab.getty.edu/tgn/2236134",
+      "headers": {
+        "accept": "application/ld+json",
+        "accept-encoding": "gzip",
+        "user-agent": "Authoritex/3.3.2 (https://github.com/nulib/authoritex; contact: repository@northwestern.edu) req/0.7.4 finch/0.23.0 mint/1.10.2"
+      },
+      "request_body": "",
+      "method": "get"
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "<html>\r\n<head><title>303 See Other</title></head>\r\n<body>\r\n<center><h1>303 See Other</h1></center>\r\n<hr><center>nginx/1.30.8</center>\r\n</body>\r\n</html>\r\n",
+      "headers": {
+        "server": "envoy",
+        "date": "Mon, 07 Dec 2026 22:56:59 GMT",
+        "content-type": "text/html",
+        "content-length": "153",
+        "location": "https://vocab.getty.edu/tgn/2236134.json",
+        "vary": "Accept",
+        "access-control-allow-origin": "*",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-headers": "Content-Type",
+        "x-envoy-upstream-service-time": "0"
+      },
+      "status_code": 303
+    }
+  },
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "http://vocab.getty.edu/tgn/2236134",
+      "headers": {
+        "accept": "application/ld+json",
+        "accept-encoding": "gzip",
+        "user-agent": "Authoritex/3.3.2 (https://github.com/nulib/authoritex; contact: repository@northwestern.edu) req/0.7.4 finch/0.23.0 mint/1.10.2"
+      },
+      "request_body": "",
+      "method": "get"
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "",
+      "headers": {
+        "location": "https://vocab.getty.edu:443/tgn/2236134",
+        "date": "Mon, 07 Dec 2026 22:56:58 GMT",
+        "server": "envoy",
+        "content-length": "0"
+      },
+      "status_code": 301
     }
   }
 ]

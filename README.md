@@ -50,6 +50,11 @@ config :authoritex,
     Authoritex.MeSH
   ]
 
+# Getty searches that don't exactly match a term fall back to a slow
+# substring scan, which is cut off after this many milliseconds
+# (default: 15_000). See `Authoritex.Getty.Base`.
+config :authoritex, getty_search_timeout: 15_000
+
 # Authoritex uses httpoison_retry https://github.com/mgwidmann/httpoison_retry
 # Override the config in your application if needed
 config :httpoison_retry,
