@@ -18,14 +18,14 @@
       "body": "{\n  \"head\" : {\n    \"vars\" : [ \"s\", \"name\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/ulan/500290939\"\n      },\n      \"name\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Museum of Modern Art, Kamakura & Hayama, The\"\n      }\n    }, {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/ulan/500300805\"\n      },\n      \"name\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Museum of Modern Art\"\n      }\n    }, {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/ulan/500264108\"\n      },\n      \"name\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"San Francisco Museum of Modern Art\"\n      }\n    }, {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/ulan/500303609\"\n      },\n      \"name\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Museum of Modern Art\"\n      }\n    }, {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/ulan/500307458\"\n      },\n      \"name\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Museum of Modern Art\"\n      }\n    }, {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/ulan/500309854\"\n      },\n      \"name\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Modern Art Oxford\"\n      }\n    }, {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/ulan/500307161\"\n      },\n      \"name\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Museum of Modern Art\"\n      }\n    }, {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/ulan/500311625\"\n      },\n      \"name\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Museum of Modern Art\"\n      }\n    }, {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/ulan/500310864\"\n      },\n      \"name\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Museum of Modern Art\"\n      }\n    }, {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/ulan/500276674\"\n      },\n      \"name\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Museo de Arte Moderno\"\n      }\n    }, {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/ulan/500234266\"\n      },\n      \"name\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Museum of Modern Art\"\n      }\n    } ]\n  }\n}",
       "headers": {
         "server": "envoy",
-        "date": "Mon, 07 Dec 2026 22:58:55 GMT",
+        "date": "Wed, 09 Dec 2026 19:59:14 GMT",
         "content-type": "application/sparql-results+json",
         "content-length": "2414",
         "x-lodgateway-capabilities": "JSON-LD: 'True', Subaddressing: 'True', Versioning: 'True'",
         "cache-control": "no-cache",
         "vary": "Accept-Encoding",
         "access-control-allow-origin": "*",
-        "x-envoy-upstream-service-time": "121"
+        "x-envoy-upstream-service-time": "64"
       },
       "status_code": 200
     }

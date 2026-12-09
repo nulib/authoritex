@@ -1,18 +1,6 @@
 [
   {
     "request": {
-      "url": "~r/^http:\\/\\/vocab\\.getty\\.edu\\/base\\/500019204/"
-    },
-    "response": {
-      "status_code": 500,
-      "headers": {
-        "Content-Type": "text/html"
-      },
-      "body": "<h1>Authority is Down</h1>"
-    }
-  },
-  {
-    "request": {
       "url": "~r/^https:\\/\\/data\\.getty\\.edu\\/vocab\\/sparql\\?/"
     },
     "response": {

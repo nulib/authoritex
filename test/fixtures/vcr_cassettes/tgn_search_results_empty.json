@@ -18,14 +18,14 @@
       "body": "{\n  \"head\" : {\n    \"vars\" : [ \"s\", \"name\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ ]\n  }\n}",
       "headers": {
         "server": "envoy",
-        "date": "Mon, 07 Dec 2026 22:57:02 GMT",
+        "date": "Wed, 09 Dec 2026 19:58:37 GMT",
         "content-type": "application/sparql-results+json",
         "content-length": "91",
         "x-lodgateway-capabilities": "JSON-LD: 'True', Subaddressing: 'True', Versioning: 'True'",
         "cache-control": "no-cache",
         "vary": "Accept-Encoding",
         "access-control-allow-origin": "*",
-        "x-envoy-upstream-service-time": "50"
+        "x-envoy-upstream-service-time": "47"
       },
       "status_code": 200
     }
@@ -48,17 +48,17 @@
     "response": {
       "binary": false,
       "type": "ok",
-      "body": "{\"errors\": [{\"status\": 500, \"title\": \"HTTPError\", \"detail\": \"b'{\\\"detailedMessage\\\":\\\"Operation terminated (deadline exceeded)\\\",\\\"code\\\":\\\"TimeLimitExceededException\\\",\\\"requestId\\\":\\\"d4d1295c-c973-694c-501d-b2eddd0efd01\\\",\\\"message\\\":\\\"Operation terminated (deadline exceeded)\\\"}'\"}]}",
+      "body": "{\"errors\": [{\"status\": 500, \"title\": \"HTTPError\", \"detail\": \"b'{\\\"detailedMessage\\\":\\\"Operation terminated (deadline exceeded)\\\",\\\"code\\\":\\\"TimeLimitExceededException\\\",\\\"requestId\\\":\\\"12d12e31-7772-616c-f24e-e2580f591bcb\\\",\\\"message\\\":\\\"Operation terminated (deadline exceeded)\\\"}'\"}]}",
       "headers": {
         "server": "envoy",
-        "date": "Mon, 07 Dec 2026 22:57:18 GMT",
+        "date": "Wed, 09 Dec 2026 19:58:52 GMT",
         "content-type": "application/json",
         "content-length": "286",
         "access-control-allow-origin": "*",
         "x-lodgateway-capabilities": "JSON-LD: 'True', Subaddressing: 'True', Versioning: 'True'",
         "cache-control": "no-cache",
         "vary": "Accept-Encoding",
-        "x-envoy-upstream-service-time": "15257"
+        "x-envoy-upstream-service-time": "15040"
       },
       "status_code": 500
     }

@@ -18,14 +18,14 @@
       "body": "{\n  \"head\" : {\n    \"vars\" : [ \"s\", \"name\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/aat/300265149\"\n      },\n      \"name\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"dollars (paper money)\"\n      }\n    } ]\n  }\n}",
       "headers": {
         "server": "envoy",
-        "date": "Mon, 07 Dec 2026 22:57:39 GMT",
+        "date": "Wed, 09 Dec 2026 19:57:55 GMT",
         "content-type": "application/sparql-results+json",
         "content-length": "298",
         "x-lodgateway-capabilities": "JSON-LD: 'True', Subaddressing: 'True', Versioning: 'True'",
         "cache-control": "no-cache",
         "vary": "Accept-Encoding",
         "access-control-allow-origin": "*",
-        "x-envoy-upstream-service-time": "46"
+        "x-envoy-upstream-service-time": "56"
       },
       "status_code": 200
     }

@@ -18,14 +18,14 @@
       "body": "{\n  \"head\" : {\n    \"vars\" : [ \"s\", \"name\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/ulan/500447664\"\n      },\n      \"name\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Palmer, Potter\"\n      }\n    } ]\n  }\n}",
       "headers": {
         "server": "envoy",
-        "date": "Mon, 07 Dec 2026 22:58:01 GMT",
+        "date": "Wed, 09 Dec 2026 19:58:56 GMT",
         "content-type": "application/sparql-results+json",
         "content-length": "292",
         "x-lodgateway-capabilities": "JSON-LD: 'True', Subaddressing: 'True', Versioning: 'True'",
         "cache-control": "no-cache",
         "vary": "Accept-Encoding",
         "access-control-allow-origin": "*",
-        "x-envoy-upstream-service-time": "73"
+        "x-envoy-upstream-service-time": "55"
       },
       "status_code": 200
     }
@@ -49,14 +49,14 @@
       "body": "{\n  \"head\" : {\n    \"vars\" : [ \"s\", \"bio\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/ulan/500447664\"\n      },\n      \"bio\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"American businessman, 1826-1902\"\n      }\n    } ]\n  }\n}",
       "headers": {
         "server": "envoy",
-        "date": "Mon, 07 Dec 2026 22:58:02 GMT",
+        "date": "Wed, 09 Dec 2026 19:58:56 GMT",
         "content-type": "application/sparql-results+json",
         "content-length": "307",
         "x-lodgateway-capabilities": "JSON-LD: 'True', Subaddressing: 'True', Versioning: 'True'",
         "cache-control": "no-cache",
         "vary": "Accept-Encoding",
         "access-control-allow-origin": "*",
-        "x-envoy-upstream-service-time": "103"
+        "x-envoy-upstream-service-time": "27"
       },
       "status_code": 200
     }

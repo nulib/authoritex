@@ -3,9 +3,9 @@
     "request": {
       "options": [],
       "body": "",
-      "url": "http://vocab.getty.edu/aat/wrong-id",
+      "url": "https://data.getty.edu/vocab/sparql?query=PREFIX+crm%3A+%3Chttp%3A%2F%2Fwww.cidoc-crm.org%2Fcidoc-crm%2F%3E+PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E+PREFIX+hint%3A+%3Chttp%3A%2F%2Faws.amazon.com%2Fneptune%2Fvocab%2Fv01%2FQueryHints%23%3E+SELECT+%3Fkind+%3Fc+%3Fp+%3Fvalue+%3Fpreferred+WHERE+%7B+BIND%28%3Chttp%3A%2F%2Fvocab.getty.edu%2Faat%2Fwrong-id%3E+AS+%3Fs%29+%7B+%3Fs+rdfs%3Alabel+%3Fvalue+.+BIND%28%22label%22+AS+%3Fkind%29+%7D+UNION+%7B+%3Fs+crm%3AP1_is_identified_by+%3Fn+.+%3Fn+a+crm%3AE33_E41_Linguistic_Appellation+%3B+crm%3AP190_has_symbolic_content+%3Fvalue+.+BIND%28%22name%22+AS+%3Fkind%29+%7D+UNION+%7B+%3Fs+crm%3AP67i_is_referred_to_by+%3Fb+.+%3Fb+crm%3AP2_has_type+%3Chttp%3A%2F%2Fvocab.getty.edu%2Faat%2F300460396%3E+%3B+crm%3AP190_has_symbolic_content+%3Fvalue+.+BIND%28%22biography%22+AS+%3Fkind%29+%7D+UNION+%7B+%3Fs+crm%3AP89_falls_within%2A+%3Fc+.+%3Fc+crm%3AP89_falls_within+%3Fp+.+%3Fp+rdfs%3Alabel+%3Fvalue+.+BIND%28EXISTS+%7B+%3Fp+crm%3AP2_has_type+%3Chttp%3A%2F%2Fvocab.getty.edu%2Faat%2F300449152%3E+%7D+AS+%3Fpreferred%29+BIND%28%22parent%22+AS+%3Fkind%29+%7D+%7D",
       "headers": {
-        "accept": "application/ld+json",
+        "accept": "application/sparql-results+json",
         "accept-encoding": "gzip",
         "user-agent": "Authoritex/3.3.2 (https://github.com/nulib/authoritex; contact: repository@northwestern.edu) req/0.7.4 finch/0.23.0 mint/1.10.2"
       },
@@ -15,41 +15,19 @@
     "response": {
       "binary": false,
       "type": "ok",
-      "body": "",
-      "headers": {
-        "location": "https://vocab.getty.edu:443/aat/wrong-id",
-        "date": "Mon, 07 Dec 2026 22:57:39 GMT",
-        "server": "envoy",
-        "content-length": "0"
-      },
-      "status_code": 301
-    }
-  },
-  {
-    "request": {
-      "options": [],
-      "body": "",
-      "url": "https://vocab.getty.edu/aat/wrong-id",
-      "headers": {
-        "accept": "application/ld+json",
-        "accept-encoding": "gzip",
-        "user-agent": "Authoritex/3.3.2 (https://github.com/nulib/authoritex; contact: repository@northwestern.edu) req/0.7.4 finch/0.23.0 mint/1.10.2"
-      },
-      "request_body": "",
-      "method": "get"
-    },
-    "response": {
-      "binary": false,
-      "type": "ok",
-      "body": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.30.8</center>\r\n</body>\r\n</html>\r\n",
+      "body": "{\n  \"head\" : {\n    \"vars\" : [ \"kind\", \"c\", \"p\", \"value\", \"preferred\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ ]\n  }\n}",
       "headers": {
         "server": "envoy",
-        "date": "Mon, 07 Dec 2026 22:57:39 GMT",
-        "content-type": "text/html",
-        "content-length": "153",
-        "x-envoy-upstream-service-time": "0"
+        "date": "Wed, 09 Dec 2026 19:57:55 GMT",
+        "content-type": "application/sparql-results+json",
+        "content-length": "118",
+        "x-lodgateway-capabilities": "JSON-LD: 'True', Subaddressing: 'True', Versioning: 'True'",
+        "cache-control": "no-cache",
+        "vary": "Accept-Encoding",
+        "access-control-allow-origin": "*",
+        "x-envoy-upstream-service-time": "28"
       },
-      "status_code": 404
+      "status_code": 200
     }
   }
 ]

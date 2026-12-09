@@ -6,7 +6,8 @@ defmodule Authoritex.Getty.TGN do
   The hint for a TGN place is its chain of preferred parents (e.g., "Cook, Illinois,
   United States"), omitting the continent, "World", and the top of the hierarchy.
 
-  The chain is read with a single SPARQL query that returns every parent of every
+  The chain is read with a single SPARQL query (part of the fetch query, or a
+  separate query for a page of search results) that returns every parent of every
   place in the chain. When a place has more than one parent, the SPARQL data only
   tells us which of them are the preferred parent of *some* place, not which is the
   preferred parent of *this* place. If that still leaves more than one candidate, the
@@ -24,31 +25,32 @@ defmodule Authoritex.Getty.TGN do
   @preferred_parent "http://vocab.getty.edu/aat/300449152"
   @top "http://vocab.getty.edu/tgn/1000000"
 
-  def fetch_hint(id, document) do
+  def fetch_hint(id, %{parents: parents}) do
     id
     |> List.wrap()
-    |> hints(%{id => preferred_parent(document)})
+    |> resolve(parents)
     |> Map.get(id)
   end
 
-  def search_hints(ids), do: hints(ids, %{})
+  def fetch_hint(_id, _data), do: nil
 
-  defp hints([], _), do: %{}
+  def search_hints([]), do: %{}
 
-  defp hints(ids, known) do
+  def search_hints(ids) do
     case parents(ids) do
-      {:ok, parents} ->
-        {hints, _} =
-          Enum.reduce(ids, {%{}, known}, fn id, {hints, known} ->
-            {chain, known} = walk(id, parents, known, [])
-            {Map.put(hints, id, to_hint(chain)), known}
-          end)
-
-        hints
-
-      _ ->
-        %{}
+      {:ok, parents} -> resolve(ids, parents)
+      _ -> %{}
     end
+  end
+
+  defp resolve(ids, parents) do
+    {hints, _} =
+      Enum.reduce(ids, {%{}, %{}}, fn id, {hints, known} ->
+        {chain, known} = walk(id, parents, known, [])
+        {Map.put(hints, id, to_hint(chain)), known}
+      end)
+
+    hints
   end
 
   defp to_hint(chain) do
@@ -64,26 +66,15 @@ defmodule Authoritex.Getty.TGN do
     values = Enum.map_join(ids, " ", &"<#{&1}>")
 
     """
-    SELECT DISTINCT ?c ?p ?label ?preferred WHERE {
-      VALUES ?r { #{values} }
-      ?r crm:P89_falls_within* ?c .
-      ?c crm:P89_falls_within ?p .
-      ?p rdfs:label ?label .
-      BIND(EXISTS { ?p crm:P2_has_type <#{@preferred_parent}> } AS ?preferred)
+    SELECT DISTINCT ?c ?p ?value ?preferred WHERE {
+      VALUES ?s { #{values} }
+      #{Base.parent_pattern()}
     }
     """
     |> Base.sparql()
     |> case do
-      {:ok, bindings} ->
-        {:ok,
-         Enum.group_by(
-           bindings,
-           & &1["c"],
-           &%{id: &1["p"], label: &1["label"], preferred?: &1["preferred"] == "true"}
-         )}
-
-      other ->
-        other
+      {:ok, bindings} -> {:ok, Base.parent_map(bindings)}
+      other -> other
     end
   end
 
