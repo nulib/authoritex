@@ -38,6 +38,10 @@ defmodule Authoritex.Getty.BaseTest do
     assert TestAuthority.search(" ") == {:ok, []}
   end
 
+  test "fetch rejects ids that aren't valid IRIs without querying" do
+    assert TestAuthority.fetch("base:not a <valid> id") == {:error, 404}
+  end
+
   describe "bad responses" do
     test "fetch" do
       use_cassette "gettybase_bad_200", custom: true do

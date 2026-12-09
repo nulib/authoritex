@@ -1,7 +1,7 @@
 [
   {
     "request": {
-      "url": "~r/^http:\\/\\/vocab\\.getty\\.edu\\/base\\/500019204/"
+      "url": "~r/^https:\\/\\/services\\.getty\\.edu\\/vocab\\/reconcile\\/\\?/"
     },
     "response": {
       "status_code": 200,
@@ -13,7 +13,7 @@
   },
   {
     "request": {
-      "url": "~r/^https:\\/\\/services\\.getty\\.edu\\/vocab\\/reconcile\\/\\?/"
+      "url": "~r/^https:\\/\\/data\\.getty\\.edu\\/vocab\\/sparql\\?/"
     },
     "response": {
       "status_code": 200,

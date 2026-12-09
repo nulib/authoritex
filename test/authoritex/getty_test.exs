@@ -29,16 +29,16 @@ defmodule Authoritex.GettyTest do
                     qualified_label: "dollars (paper money)",
                     hint: nil,
                     variants: [
-                      "美元",
-                      "mei yuan",
-                      "měi yuán",
-                      "mei yüan",
                       "Dollar",
-                      "dollars (papiergeld)",
                       "Dollars",
                       "dollar (paper money)",
+                      "dollar bill",
                       "dollar bills",
-                      "dollar bill"
+                      "dollars (papiergeld)",
+                      "mei yuan",
+                      "mei yüan",
+                      "měi yuán",
+                      "美元"
                     ],
                     related: []
                   }}

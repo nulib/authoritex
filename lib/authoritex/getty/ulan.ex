@@ -12,13 +12,8 @@ defmodule Authoritex.Getty.ULAN do
   @preferred_biography "http://vocab.getty.edu/aat/300460396"
 
   @doc "The hint for a ULAN record is its preferred biography"
-  def fetch_hint(_id, document) do
-    document
-    |> Map.get("referred_to_by", [])
-    |> Enum.find_value(fn statement ->
-      if Base.classified_as?(statement, @preferred_biography), do: statement["content"]
-    end)
-  end
+  def fetch_hint(_id, %{biographies: [biography | _]}), do: biography
+  def fetch_hint(_id, _data), do: nil
 
   def search_hints([]), do: %{}
 
