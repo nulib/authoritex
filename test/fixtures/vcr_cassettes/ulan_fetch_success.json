@@ -3,7 +3,7 @@
     "request": {
       "options": [],
       "body": "",
-      "url": "https://data.getty.edu/vocab/sparql?query=PREFIX+crm%3A+%3Chttp%3A%2F%2Fwww.cidoc-crm.org%2Fcidoc-crm%2F%3E+PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E+PREFIX+hint%3A+%3Chttp%3A%2F%2Faws.amazon.com%2Fneptune%2Fvocab%2Fv01%2FQueryHints%23%3E+SELECT+%3Fkind+%3Fc+%3Fp+%3Fvalue+%3Fpreferred+WHERE+%7B+BIND%28%3Chttp%3A%2F%2Fvocab.getty.edu%2Fulan%2F500447664%3E+AS+%3Fs%29+%7B+%3Fs+rdfs%3Alabel+%3Fvalue+.+BIND%28%22label%22+AS+%3Fkind%29+%7D+UNION+%7B+%3Fs+crm%3AP1_is_identified_by+%3Fn+.+%3Fn+a+crm%3AE33_E41_Linguistic_Appellation+%3B+crm%3AP190_has_symbolic_content+%3Fvalue+.+BIND%28%22name%22+AS+%3Fkind%29+%7D+UNION+%7B+%3Fs+crm%3AP67i_is_referred_to_by+%3Fb+.+%3Fb+crm%3AP2_has_type+%3Chttp%3A%2F%2Fvocab.getty.edu%2Faat%2F300460396%3E+%3B+crm%3AP190_has_symbolic_content+%3Fvalue+.+BIND%28%22biography%22+AS+%3Fkind%29+%7D+UNION+%7B+%3Fs+crm%3AP89_falls_within%2A+%3Fc+.+%3Fc+crm%3AP89_falls_within+%3Fp+.+%3Fp+rdfs%3Alabel+%3Fvalue+.+BIND%28EXISTS+%7B+%3Fp+crm%3AP2_has_type+%3Chttp%3A%2F%2Fvocab.getty.edu%2Faat%2F300449152%3E+%7D+AS+%3Fpreferred%29+BIND%28%22parent%22+AS+%3Fkind%29+%7D+%7D",
+      "url": "https://data.getty.edu/vocab/sparql?query=PREFIX+crm%3A+%3Chttp%3A%2F%2Fwww.cidoc-crm.org%2Fcidoc-crm%2F%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+hint%3A+%3Chttp%3A%2F%2Faws.amazon.com%2Fneptune%2Fvocab%2Fv01%2FQueryHints%23%3E%0ASELECT+%3Fkind+%3Fs+%3Fc+%3Fp+%3Fvalue+%3Fpreferred+WHERE+%7B%0A++VALUES+%3Fs+%7B+%3Chttp%3A%2F%2Fvocab.getty.edu%2Fulan%2F500447664%3E+%7D%0A++%7B%0A++++%3Fs+rdfs%3Alabel+%3Fvalue+.%0A++++BIND%28%22label%22+AS+%3Fkind%29%0A++%7D+UNION+%7B%0A++++%3Fs+crm%3AP1_is_identified_by+%3Fn+.%0A++++%3Fn+a+crm%3AE33_E41_Linguistic_Appellation+%3B%0A+++++++crm%3AP190_has_symbolic_content+%3Fvalue+.%0A++++BIND%28%22name%22+AS+%3Fkind%29%0A++%7D+UNION+%7B%0A%3Fs+crm%3AP67i_is_referred_to_by+%3Fb+.%0A%3Fb+crm%3AP2_has_type+%3Chttp%3A%2F%2Fvocab.getty.edu%2Faat%2F300460396%3E+%3B%0A+++crm%3AP190_has_symbolic_content+%3Fvalue+.%0A%0ABIND%28%22hint%22+AS+%3Fkind%29%0A%7D%0A%7D",
       "headers": {
         "accept": "application/sparql-results+json",
         "accept-encoding": "gzip",
@@ -15,17 +15,17 @@
     "response": {
       "binary": false,
       "type": "ok",
-      "body": "{\n  \"head\" : {\n    \"vars\" : [ \"kind\", \"c\", \"p\", \"value\", \"preferred\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"value\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Palmer, Potter\"\n      },\n      \"kind\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"label\"\n      }\n    }, {\n      \"value\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Palmer, Potter\"\n      },\n      \"kind\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"name\"\n      }\n    }, {\n      \"value\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Potter Palmer\"\n      },\n      \"kind\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"name\"\n      }\n    }, {\n      \"value\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"American businessman, 1826-1902\"\n      },\n      \"kind\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"biography\"\n      }\n    } ]\n  }\n}",
+      "body": "{\n  \"head\" : {\n    \"vars\" : [ \"kind\", \"s\", \"c\", \"p\", \"value\", \"preferred\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/ulan/500447664\"\n      },\n      \"value\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Palmer, Potter\"\n      },\n      \"kind\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"label\"\n      }\n    }, {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/ulan/500447664\"\n      },\n      \"value\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Palmer, Potter\"\n      },\n      \"kind\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"name\"\n      }\n    }, {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/ulan/500447664\"\n      },\n      \"value\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Potter Palmer\"\n      },\n      \"kind\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"name\"\n      }\n    }, {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/ulan/500447664\"\n      },\n      \"value\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"American businessman, 1826-1902\"\n      },\n      \"kind\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"hint\"\n      }\n    } ]\n  }\n}",
       "headers": {
         "server": "envoy",
-        "date": "Wed, 09 Dec 2026 19:58:56 GMT",
+        "date": "Wed, 09 Dec 2026 20:41:25 GMT",
         "content-type": "application/sparql-results+json",
-        "content-length": "847",
+        "content-length": "1267",
         "x-lodgateway-capabilities": "JSON-LD: 'True', Subaddressing: 'True', Versioning: 'True'",
         "cache-control": "no-cache",
         "vary": "Accept-Encoding",
         "access-control-allow-origin": "*",
-        "x-envoy-upstream-service-time": "24"
+        "x-envoy-upstream-service-time": "63"
       },
       "status_code": 200
     }

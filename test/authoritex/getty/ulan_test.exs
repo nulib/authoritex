@@ -27,4 +27,16 @@ defmodule Authoritex.Getty.ULANTest do
       end
     end
   end
+
+  test "hints/2 uses each record's preferred biography" do
+    rows = [
+      %{"s" => "ulan:1", "value" => "Painter, 1900-1950"},
+      %{"s" => "ulan:2", "value" => "Sculptor, born 1960"}
+    ]
+
+    assert ULAN.hints(["ulan:1", "ulan:2", "ulan:3"], rows) == %{
+             "ulan:1" => "Painter, 1900-1950",
+             "ulan:2" => "Sculptor, born 1960"
+           }
+  end
 end

@@ -3,7 +3,7 @@
     "request": {
       "options": [],
       "body": "",
-      "url": "https://data.getty.edu/vocab/sparql?query=PREFIX+crm%3A+%3Chttp%3A%2F%2Fwww.cidoc-crm.org%2Fcidoc-crm%2F%3E+PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E+PREFIX+hint%3A+%3Chttp%3A%2F%2Faws.amazon.com%2Fneptune%2Fvocab%2Fv01%2FQueryHints%23%3E+SELECT+DISTINCT+%3Fs+%3Fname+WHERE+%7B+VALUES+%3Fq+%7B+%22dollars%22+%22Dollars%22+%7D+%3Fn+crm%3AP190_has_symbolic_content+%3Fq+.+%3Fs+crm%3AP1_is_identified_by+%3Fn+%3B+rdfs%3Alabel+%3Fname+.+%3Fs+crm%3AP2_has_type+%3Chttp%3A%2F%2Fvocab.getty.edu%2Faat%2F300458857%3E+.+FILTER%28STRSTARTS%28STR%28%3Fs%29%2C+%22http%3A%2F%2Fvocab.getty.edu%2Faat%2F%22%29%29+%7D+LIMIT+30",
+      "url": "https://data.getty.edu/vocab/sparql?query=PREFIX+crm%3A+%3Chttp%3A%2F%2Fwww.cidoc-crm.org%2Fcidoc-crm%2F%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+hint%3A+%3Chttp%3A%2F%2Faws.amazon.com%2Fneptune%2Fvocab%2Fv01%2FQueryHints%23%3E%0ASELECT+%3Fs+%3Fname+%3Fc+%3Fp+%3Fvalue+%3Fpreferred+WHERE+%7B%0A++%0A++%7B%0A++++SELECT+DISTINCT+%3Fs+%3Fname+WHERE+%7B%0A++VALUES+%3Fq+%7B+%22dollars%22+%22Dollars%22+%7D%0A++%3Fn+crm%3AP190_has_symbolic_content+%3Fq+.%0A++%3Fs+crm%3AP1_is_identified_by+%3Fn+%3B%0A+++++rdfs%3Alabel+%3Fname+.%0A++%3Fs+crm%3AP2_has_type+%3Chttp%3A%2F%2Fvocab.getty.edu%2Faat%2F300458857%3E+.+FILTER%28STRSTARTS%28STR%28%3Fs%29%2C+%22http%3A%2F%2Fvocab.getty.edu%2Faat%2F%22%29%29%0A%7D+LIMIT+30%0A%0A++%7D%0A++%0A%7D",
       "headers": {
         "accept": "application/sparql-results+json",
         "accept-encoding": "gzip",
@@ -15,17 +15,17 @@
     "response": {
       "binary": false,
       "type": "ok",
-      "body": "{\n  \"head\" : {\n    \"vars\" : [ \"s\", \"name\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/aat/300265149\"\n      },\n      \"name\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"dollars (paper money)\"\n      }\n    } ]\n  }\n}",
+      "body": "{\n  \"head\" : {\n    \"vars\" : [ \"s\", \"name\", \"c\", \"p\", \"value\", \"preferred\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"s\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://vocab.getty.edu/aat/300265149\"\n      },\n      \"name\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"dollars (paper money)\"\n      }\n    } ]\n  }\n}",
       "headers": {
         "server": "envoy",
-        "date": "Wed, 09 Dec 2026 19:57:55 GMT",
+        "date": "Wed, 09 Dec 2026 20:40:50 GMT",
         "content-type": "application/sparql-results+json",
-        "content-length": "298",
+        "content-length": "330",
         "x-lodgateway-capabilities": "JSON-LD: 'True', Subaddressing: 'True', Versioning: 'True'",
         "cache-control": "no-cache",
         "vary": "Accept-Encoding",
         "access-control-allow-origin": "*",
-        "x-envoy-upstream-service-time": "56"
+        "x-envoy-upstream-service-time": "31"
       },
       "status_code": 200
     }

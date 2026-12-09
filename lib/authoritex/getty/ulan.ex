@@ -2,8 +2,6 @@ defmodule Authoritex.Getty.ULAN do
   @desc "Getty Union List of Artist Names (ULAN)"
   @moduledoc "Authoritex implementation for the #{@desc}"
 
-  alias Authoritex.Getty.Base
-
   use Authoritex.Getty.Base,
     subauthority: "ulan",
     description: @desc,
@@ -12,27 +10,19 @@ defmodule Authoritex.Getty.ULAN do
 
   @preferred_biography "http://vocab.getty.edu/aat/300460396"
 
-  @doc "The hint for a ULAN record is its preferred biography"
-  def fetch_hint(_id, %{biographies: [biography | _]}), do: biography
-  def fetch_hint(_id, _data), do: nil
-
-  def search_hints([]), do: %{}
-
-  def search_hints(ids) do
-    values = Enum.map_join(ids, " ", &"<#{&1}>")
-
+  @doc "Produces each record's preferred biography, which is its hint"
+  def hint_pattern do
     """
-    SELECT ?s ?bio WHERE {
-      VALUES ?s { #{values} }
-      ?s crm:P67i_is_referred_to_by ?b .
-      ?b crm:P2_has_type <#{@preferred_biography}> ;
-         crm:P190_has_symbolic_content ?bio .
-    }
+    ?s crm:P67i_is_referred_to_by ?b .
+    ?b crm:P2_has_type <#{@preferred_biography}> ;
+       crm:P190_has_symbolic_content ?value .
     """
-    |> Base.sparql()
-    |> case do
-      {:ok, bindings} -> Map.new(bindings, &{&1["s"], &1["bio"]})
-      _ -> %{}
-    end
+  end
+
+  def hints(_ids, rows) do
+    rows
+    |> Enum.filter(&Map.has_key?(&1, "value"))
+    |> Enum.group_by(& &1["s"], & &1["value"])
+    |> Map.new(fn {id, [biography | _]} -> {id, biography} end)
   end
 end

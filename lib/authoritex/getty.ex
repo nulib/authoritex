@@ -32,7 +32,8 @@ defmodule Authoritex.Getty do
 
   @impl Authoritex
   def search(query, max_results \\ 30) do
-    with {:ok, results} <- Base.find(query, max_results, Enum.map(@subauthorities, & &1.scope())) do
+    with {:ok, results, _} <-
+           Base.find(query, max_results, Enum.map(@subauthorities, & &1.scope())) do
       {:ok, Enum.map(results, &Map.put(&1, :hint, vocabulary_name(&1.id)))}
       |> Authoritex.search_results()
     end

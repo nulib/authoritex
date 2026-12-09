@@ -3,7 +3,7 @@
     "request": {
       "options": [],
       "body": "",
-      "url": "https://data.getty.edu/vocab/sparql?query=PREFIX+crm%3A+%3Chttp%3A%2F%2Fwww.cidoc-crm.org%2Fcidoc-crm%2F%3E+PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E+PREFIX+hint%3A+%3Chttp%3A%2F%2Faws.amazon.com%2Fneptune%2Fvocab%2Fv01%2FQueryHints%23%3E+SELECT+DISTINCT+%3Fs+%3Fname+WHERE+%7B+VALUES+%3Fq+%7B+%22M1551ng%22+%22m1551ng%22+%7D+%3Fn+crm%3AP190_has_symbolic_content+%3Fq+.+%3Fs+crm%3AP1_is_identified_by+%3Fn+%3B+rdfs%3Alabel+%3Fname+.+%7B+%3Fs+a+crm%3AE21_Person+%7D+UNION+%7B+%3Fs+a+crm%3AE74_Group+%7D+FILTER%28STRSTARTS%28STR%28%3Fs%29%2C+%22http%3A%2F%2Fvocab.getty.edu%2Fulan%2F%22%29%29+%7D+LIMIT+30",
+      "url": "https://data.getty.edu/vocab/sparql?query=PREFIX+crm%3A+%3Chttp%3A%2F%2Fwww.cidoc-crm.org%2Fcidoc-crm%2F%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+hint%3A+%3Chttp%3A%2F%2Faws.amazon.com%2Fneptune%2Fvocab%2Fv01%2FQueryHints%23%3E%0ASELECT+%3Fs+%3Fname+%3Fc+%3Fp+%3Fvalue+%3Fpreferred+WHERE+%7B%0A++%0A++%7B%0A++++SELECT+DISTINCT+%3Fs+%3Fname+WHERE+%7B%0A++VALUES+%3Fq+%7B+%22M1551ng%22+%22m1551ng%22+%7D%0A++%3Fn+crm%3AP190_has_symbolic_content+%3Fq+.%0A++%3Fs+crm%3AP1_is_identified_by+%3Fn+%3B%0A+++++rdfs%3Alabel+%3Fname+.%0A++%7B+%3Fs+a+crm%3AE21_Person+%7D+UNION+%7B+%3Fs+a+crm%3AE74_Group+%7D+FILTER%28STRSTARTS%28STR%28%3Fs%29%2C+%22http%3A%2F%2Fvocab.getty.edu%2Fulan%2F%22%29%29%0A%7D+LIMIT+30%0A%0A++%7D%0A++OPTIONAL+%7B%0A%3Fs+crm%3AP67i_is_referred_to_by+%3Fb+.%0A%3Fb+crm%3AP2_has_type+%3Chttp%3A%2F%2Fvocab.getty.edu%2Faat%2F300460396%3E+%3B%0A+++crm%3AP190_has_symbolic_content+%3Fvalue+.%0A%0A%7D%0A%7D",
       "headers": {
         "accept": "application/sparql-results+json",
         "accept-encoding": "gzip",
@@ -15,17 +15,17 @@
     "response": {
       "binary": false,
       "type": "ok",
-      "body": "{\n  \"head\" : {\n    \"vars\" : [ \"s\", \"name\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ ]\n  }\n}",
+      "body": "{\n  \"head\" : {\n    \"vars\" : [ \"s\", \"name\", \"c\", \"p\", \"value\", \"preferred\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ ]\n  }\n}",
       "headers": {
         "server": "envoy",
-        "date": "Wed, 09 Dec 2026 19:58:57 GMT",
+        "date": "Wed, 09 Dec 2026 20:41:26 GMT",
         "content-type": "application/sparql-results+json",
-        "content-length": "91",
+        "content-length": "123",
         "x-lodgateway-capabilities": "JSON-LD: 'True', Subaddressing: 'True', Versioning: 'True'",
         "cache-control": "no-cache",
         "vary": "Accept-Encoding",
         "access-control-allow-origin": "*",
-        "x-envoy-upstream-service-time": "22"
+        "x-envoy-upstream-service-time": "35"
       },
       "status_code": 200
     }
@@ -36,7 +36,7 @@
         "receive_timeout": 25000
       },
       "body": "",
-      "url": "https://data.getty.edu/vocab/sparql?query=PREFIX+crm%3A+%3Chttp%3A%2F%2Fwww.cidoc-crm.org%2Fcidoc-crm%2F%3E+PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E+PREFIX+hint%3A+%3Chttp%3A%2F%2Faws.amazon.com%2Fneptune%2Fvocab%2Fv01%2FQueryHints%23%3E+SELECT+DISTINCT+%3Fs+%3Fname+WHERE+%7B+hint%3AQuery+hint%3AqueryTimeout+15000+.+%7B+%3Fs+a+crm%3AE21_Person+%7D+UNION+%7B+%3Fs+a+crm%3AE74_Group+%7D+FILTER%28STRSTARTS%28STR%28%3Fs%29%2C+%22http%3A%2F%2Fvocab.getty.edu%2Fulan%2F%22%29%29+%3Fs+rdfs%3Alabel+%3Fname+.+FILTER%28CONTAINS%28LCASE%28%3Fname%29%2C+%22m1551ng%22%29%29+%7D+LIMIT+30",
+      "url": "https://data.getty.edu/vocab/sparql?query=PREFIX+crm%3A+%3Chttp%3A%2F%2Fwww.cidoc-crm.org%2Fcidoc-crm%2F%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+hint%3A+%3Chttp%3A%2F%2Faws.amazon.com%2Fneptune%2Fvocab%2Fv01%2FQueryHints%23%3E%0ASELECT+%3Fs+%3Fname+%3Fc+%3Fp+%3Fvalue+%3Fpreferred+WHERE+%7B%0A++hint%3AQuery+hint%3AqueryTimeout+15000+.%0A++%7B%0A++++SELECT+DISTINCT+%3Fs+%3Fname+WHERE+%7B%0A++%7B+%3Fs+a+crm%3AE21_Person+%7D+UNION+%7B+%3Fs+a+crm%3AE74_Group+%7D+FILTER%28STRSTARTS%28STR%28%3Fs%29%2C+%22http%3A%2F%2Fvocab.getty.edu%2Fulan%2F%22%29%29%0A++%3Fs+rdfs%3Alabel+%3Fname+.%0A++FILTER%28CONTAINS%28LCASE%28%3Fname%29%2C+%22m1551ng%22%29%29%0A%7D+LIMIT+30%0A%0A++%7D%0A++OPTIONAL+%7B%0A%3Fs+crm%3AP67i_is_referred_to_by+%3Fb+.%0A%3Fb+crm%3AP2_has_type+%3Chttp%3A%2F%2Fvocab.getty.edu%2Faat%2F300460396%3E+%3B%0A+++crm%3AP190_has_symbolic_content+%3Fvalue+.%0A%0A%7D%0A%7D",
       "headers": {
         "accept": "application/sparql-results+json",
         "accept-encoding": "gzip",
@@ -48,17 +48,17 @@
     "response": {
       "binary": false,
       "type": "ok",
-      "body": "{\"errors\": [{\"status\": 500, \"title\": \"HTTPError\", \"detail\": \"b'{\\\"detailedMessage\\\":\\\"Operation terminated (deadline exceeded)\\\",\\\"code\\\":\\\"TimeLimitExceededException\\\",\\\"requestId\\\":\\\"7ad12e31-9e49-89c0-0c34-efe628f74bfb\\\",\\\"message\\\":\\\"Operation terminated (deadline exceeded)\\\"}'\"}]}",
+      "body": "{\"errors\": [{\"status\": 500, \"title\": \"HTTPError\", \"detail\": \"b'{\\\"detailedMessage\\\":\\\"Operation terminated (deadline exceeded)\\\",\\\"code\\\":\\\"TimeLimitExceededException\\\",\\\"requestId\\\":\\\"c4d12e45-1100-d534-6c5a-df33d4692d34\\\",\\\"message\\\":\\\"Operation terminated (deadline exceeded)\\\"}'\"}]}",
       "headers": {
         "server": "envoy",
-        "date": "Wed, 09 Dec 2026 19:59:12 GMT",
+        "date": "Wed, 09 Dec 2026 20:41:41 GMT",
         "content-type": "application/json",
         "content-length": "286",
         "access-control-allow-origin": "*",
         "x-lodgateway-capabilities": "JSON-LD: 'True', Subaddressing: 'True', Versioning: 'True'",
         "cache-control": "no-cache",
         "vary": "Accept-Encoding",
-        "x-envoy-upstream-service-time": "15493"
+        "x-envoy-upstream-service-time": "15123"
       },
       "status_code": 500
     }
