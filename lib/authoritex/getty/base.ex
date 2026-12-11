@@ -6,14 +6,12 @@ defmodule Authoritex.Getty.Base do
   JSON-LD documents, with a SPARQL endpoint at `https://data.getty.edu/vocab/sparql`
   (see the [documentation](https://data.getty.edu/vocabularies/docs/)).
 
-  * `fetch/1` reads the record's preferred label, all of its names, and the data
-    needed for its hint (preferred biographies for ULAN, the parent hierarchy for
-    TGN) with a single SPARQL query, then builds the hint with the implementing
-    module's `fetch_hint/2`.
+  * `fetch/1` reads the record's preferred label, all of its names, and its hint
+    data with a single SPARQL query.
   * `search/2` uses the [Getty Vocabularies Reconciliation
     Service](https://services.getty.edu/vocab/reconcile/) (which matches preferred and
-    alternate names, word by word), then looks up hints for the results with the
-    implementing module's `search_hints/1`. The SPARQL endpoint has no full-text
+    alternate names, word by word), then reads the hint data for all of the results
+    with a single SPARQL query. The SPARQL endpoint has no full-text
     index, so it can't be used for keyword search.
 
   ## Options for `use Authoritex.Getty.Base`
@@ -24,17 +22,25 @@ defmodule Authoritex.Getty.Base do
   * `:description` -- the authority's description
   * `:name` -- the vocabulary's name, used as the hint by `Authoritex.Getty`
 
-  Implementing modules can override `fetch_hint/2` (given the record's URI and the
-  data described in `fetch/2`) and `search_hints/1` (given a list of URIs, returning
-  a map of URI to hint).
+  ## Hints
+
+  Implementing modules can override two functions to provide hints:
+
+  * `hint_pattern/0` returns a SPARQL graph pattern (or `nil`) that, given a bound
+    `?s`, produces the rows needed to build `?s`'s hint. It may bind any of `?c`,
+    `?p`, `?value`, and `?preferred`.
+  * `hints/2` is given a list of URIs and the rows (as maps of variable name to
+    value, including `"s"`) for those URIs, and returns a map of URI => hint.
   """
 
   alias Authoritex.HTTP.Client, as: HttpClient
 
+  require Logger
+
   @sparql_endpoint "https://data.getty.edu/vocab/sparql"
-  @preferred_biography "http://vocab.getty.edu/aat/300460396"
-  @preferred_parent "http://vocab.getty.edu/aat/300449152"
   @reconciliation_endpoint "https://services.getty.edu/vocab/reconcile/"
+
+  @getty_uri ~r/^http:\/\/vocab\.getty\.edu\/[a-z]+\/[^\s<>"{}|\\^`]+$/
 
   @sparql_prefixes """
   PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
@@ -73,44 +79,36 @@ defmodule Authoritex.Getty.Base do
 
       @impl Authoritex
       def fetch(@prefix <> id), do: fetch(@http_uri <> id)
-      def fetch(id), do: Authoritex.Getty.Base.fetch(id, &fetch_hint/2)
+      def fetch(id), do: Authoritex.Getty.Base.fetch(id, __MODULE__)
 
       @impl Authoritex
       def search(query, max_results \\ 30) do
         with {:ok, results} <-
                Authoritex.Getty.Base.find(query, max_results, reconciliation_type()) do
-          hints = results |> Enum.map(& &1.id) |> search_hints()
+          hints = results |> Enum.map(& &1.id) |> Authoritex.Getty.Base.hints(__MODULE__)
 
           {:ok, Enum.map(results, &Map.put(&1, :hint, Map.get(hints, &1.id)))}
           |> Authoritex.search_results()
         end
       end
 
-      @doc "Returns the hint for a fetched record"
-      def fetch_hint(_id, _data), do: nil
+      @doc "A SPARQL graph pattern producing the hint rows for `?s` (see `Authoritex.Getty.Base`)"
+      def hint_pattern, do: nil
 
-      @doc "Returns a map of URI => hint for a list of search result URIs"
-      def search_hints(_ids), do: %{}
+      @doc "Builds a map of URI => hint from the hint rows for a list of URIs"
+      def hints(_ids, _rows), do: %{}
 
-      defoverridable fetch_hint: 2, search_hints: 1
+      defoverridable hint_pattern: 0, hints: 2
     end
   end
 
   @doc """
-  Fetches a record with a single SPARQL query and turns it into an `Authoritex.Record`,
-  using `hint_fun` (called with the id and the record's data) to produce the hint.
-
-  The data is a map containing:
-
-  * `:label` -- the preferred label
-  * `:names` -- all of the record's names, preferred and alternate
-  * `:biographies` -- the record's preferred biographies (ULAN only)
-  * `:parents` -- a map of place URI => list of `%{id:, label:, preferred?:}` parents
-    for every place in the record's ancestry (TGN only; see `parent_map/1`)
+  Fetches a record with a single SPARQL query (including the rows produced by
+  `module`'s `hint_pattern/0`) and turns it into an `Authoritex.Record`.
   """
-  def fetch(id, hint_fun) do
-    with {:ok, %{label: label} = data} <- fetch_data(id) do
-      hint = hint_fun.(id, data)
+  def fetch(id, module) do
+    with {:ok, %{label: label, names: names, hint_rows: rows}} <- fetch_data(id, module) do
+      hint = [id] |> module.hints(rows) |> Map.get(id)
 
       {:ok,
        %{
@@ -118,18 +116,18 @@ defmodule Authoritex.Getty.Base do
          label: label,
          qualified_label: qualify(label, hint),
          hint: hint,
-         variants: data.names |> Enum.reject(&(&1 == label)) |> Enum.uniq() |> Enum.sort(),
+         variants: names |> Enum.reject(&(&1 == label)) |> Enum.uniq() |> Enum.sort(),
          related: []
        }}
       |> Authoritex.fetch_result()
     end
   end
 
-  defp fetch_data(id) do
-    if Regex.match?(~r/^http:\/\/vocab\.getty\.edu\/[a-z]+\/[^\s<>"{}|\\^`]+$/, id) do
+  defp fetch_data(id, module) do
+    if Regex.match?(@getty_uri, id) do
       """
-      SELECT ?kind ?c ?p ?value ?preferred WHERE {
-        BIND(<#{id}> AS ?s)
+      SELECT ?kind ?s ?c ?p ?value ?preferred WHERE {
+        VALUES ?s { <#{id}> }
         {
           ?s rdfs:label ?value .
           BIND("label" AS ?kind)
@@ -138,15 +136,7 @@ defmodule Authoritex.Getty.Base do
           ?n a crm:E33_E41_Linguistic_Appellation ;
              crm:P190_has_symbolic_content ?value .
           BIND("name" AS ?kind)
-        } UNION {
-          ?s crm:P67i_is_referred_to_by ?b .
-          ?b crm:P2_has_type <#{@preferred_biography}> ;
-             crm:P190_has_symbolic_content ?value .
-          BIND("biography" AS ?kind)
-        } UNION {
-          #{parent_pattern()}
-          BIND("parent" AS ?kind)
-        }
+        }#{hint_union(module.hint_pattern())}
       }
       """
       |> sparql()
@@ -155,6 +145,9 @@ defmodule Authoritex.Getty.Base do
       {:error, 404}
     end
   end
+
+  defp hint_union(nil), do: ""
+  defp hint_union(pattern), do: ~s| UNION {\n#{pattern}\nBIND("hint" AS ?kind)\n}|
 
   defp to_data({:ok, rows}) do
     case Enum.find(rows, &(&1["kind"] == "label")) do
@@ -165,44 +158,33 @@ defmodule Authoritex.Getty.Base do
         {:ok,
          %{
            label: label,
-           names: values(rows, "name"),
-           biographies: values(rows, "biography"),
-           parents: rows |> Enum.filter(&(&1["kind"] == "parent")) |> parent_map()
+           names: for(%{"kind" => "name", "value" => name} <- rows, do: name),
+           hint_rows: Enum.reject(rows, &(&1["kind"] in ["label", "name"]))
          }}
     end
   end
 
   defp to_data(other), do: other
 
-  defp values(rows, kind) do
-    for %{"kind" => ^kind, "value" => value} <- rows, do: value
-  end
-
   @doc """
-  A SPARQL pattern binding `?c` to `?s` and each of its ancestors, `?p` to each of
-  `?c`'s parents, `?value` to the parent's label, and `?preferred` to whether the
-  parent is classified as a preferred parent.
-
-  The classification is attached to the parent place itself, not to the link, so
-  `?preferred` means "is the preferred parent of *some* place." It can't always
-  identify the preferred parent of a place with more than one parent.
+  Reads the hint data for a list of URIs (search results) with a single SPARQL query
+  and builds their hints with `module`'s `hints/2`. Returns an empty map if there's
+  no hint pattern or the query fails, so a search doesn't fail for want of hints.
   """
-  def parent_pattern do
-    """
-    ?s crm:P89_falls_within* ?c .
-    ?c crm:P89_falls_within ?p .
-    ?p rdfs:label ?value .
-    BIND(EXISTS { ?p crm:P2_has_type <#{@preferred_parent}> } AS ?preferred)
-    """
-  end
-
-  @doc "Groups `parent_pattern/0` bindings into a map of place URI => list of parents"
-  def parent_map(bindings) do
-    Enum.group_by(
-      bindings,
-      & &1["c"],
-      &%{id: &1["p"], label: &1["value"], preferred?: &1["preferred"] == "true"}
-    )
+  def hints(ids, module) do
+    with pattern when is_binary(pattern) <- module.hint_pattern(),
+         [_ | _] = ids <- Enum.filter(ids, &Regex.match?(@getty_uri, &1)),
+         {:ok, rows} <-
+           sparql("""
+           SELECT ?s ?c ?p ?value ?preferred WHERE {
+             VALUES ?s { #{Enum.map_join(ids, " ", &"<#{&1}>")} }
+           #{pattern}
+           }
+           """) do
+      module.hints(ids, rows)
+    else
+      _ -> %{}
+    end
   end
 
   @doc """
@@ -318,8 +300,9 @@ defmodule Authoritex.Getty.Base do
   def sparql(query, opts \\ []) do
     query =
       (@sparql_prefixes <> query)
-      |> String.replace(~r"\n\s*", " ")
       |> String.trim()
+
+    Logger.debug("SPARQL query:\n#{query}")
 
     @sparql_endpoint
     |> HttpClient.get(

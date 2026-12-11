@@ -6,9 +6,8 @@ defmodule Authoritex.Getty.TGN do
   The hint for a TGN place is its chain of preferred parents (e.g., "Cook, Illinois,
   United States"), omitting the continent, "World", and the top of the hierarchy.
 
-  The chain is read with a single SPARQL query (part of the fetch query, or a
-  separate query for a page of search results) that returns every parent of every
-  place in the chain. When a place has more than one parent, the SPARQL data only
+  The fetch query, and the hint query for a page of search results, include every
+  parent of every place in the chain (see `hint_pattern/0`). When a place has more than one parent, the SPARQL data only
   tells us which of them are the preferred parent of *some* place, not which is the
   preferred parent of *this* place. If that still leaves more than one candidate, the
   place's JSON-LD document (which classifies its preferred parent exactly) is fetched.
@@ -24,25 +23,34 @@ defmodule Authoritex.Getty.TGN do
   @preferred_parent "http://vocab.getty.edu/aat/300449152"
   @top "http://vocab.getty.edu/tgn/1000000"
 
-  def fetch_hint(id, %{parents: parents}) do
-    id
-    |> List.wrap()
-    |> resolve(parents)
-    |> Map.get(id)
+  @doc """
+  Produces a row for each parent of `?s` and of each of its ancestors, binding `?c`
+  to the child place, `?p` to the parent, `?value` to the parent's label, and
+  `?preferred` to whether the parent is classified as a preferred parent.
+
+  The classification is attached to the parent place itself, not to the link, so
+  `?preferred` means "is the preferred parent of *some* place." It can't always
+  identify the preferred parent of a place with more than one parent.
+  """
+  def hint_pattern do
+    """
+    ?s crm:P89_falls_within* ?c .
+    ?c crm:P89_falls_within ?p .
+    ?p rdfs:label ?value .
+    BIND(EXISTS { ?p crm:P2_has_type <#{@preferred_parent}> } AS ?preferred)
+    """
   end
 
-  def fetch_hint(_id, _data), do: nil
+  def hints(ids, rows) do
+    parents =
+      rows
+      |> Enum.filter(&Map.has_key?(&1, "p"))
+      |> Enum.uniq_by(&{&1["c"], &1["p"]})
+      |> Enum.group_by(
+        & &1["c"],
+        &%{id: &1["p"], label: &1["value"], preferred?: &1["preferred"] == "true"}
+      )
 
-  def search_hints([]), do: %{}
-
-  def search_hints(ids) do
-    case parents(ids) do
-      {:ok, parents} -> resolve(ids, parents)
-      _ -> %{}
-    end
-  end
-
-  defp resolve(ids, parents) do
     {hints, _} =
       Enum.reduce(ids, {%{}, %{}}, fn id, {hints, known} ->
         {chain, known} = walk(id, parents, known, [])
@@ -56,24 +64,6 @@ defmodule Authoritex.Getty.TGN do
     case chain |> Enum.drop(-2) |> Enum.join(", ") do
       "" -> nil
       hint -> hint
-    end
-  end
-
-  # Returns a map of place URI => list of %{id:, label:, preferred?:} parents for
-  # every place in the given places' ancestries
-  defp parents(ids) do
-    values = Enum.map_join(ids, " ", &"<#{&1}>")
-
-    """
-    SELECT DISTINCT ?c ?p ?value ?preferred WHERE {
-      VALUES ?s { #{values} }
-      #{Base.parent_pattern()}
-    }
-    """
-    |> Base.sparql()
-    |> case do
-      {:ok, bindings} -> {:ok, Base.parent_map(bindings)}
-      other -> other
     end
   end
 
