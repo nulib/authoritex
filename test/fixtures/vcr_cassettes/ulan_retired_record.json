@@ -1,0 +1,33 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://data.getty.edu/vocab/sparql?query=PREFIX+crm%3A+%3Chttp%3A%2F%2Fwww.cidoc-crm.org%2Fcidoc-crm%2F%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0ASELECT+%3Fkind+%3Fs+%3Fc+%3Fp+%3Fvalue+%3Fpreferred+WHERE+%7B%0A++VALUES+%3Fs+%7B+%3Chttp%3A%2F%2Fvocab.getty.edu%2Fulan%2F500461126%3E+%7D%0A++%7B%0A++++%3Fs+rdfs%3Alabel+%3Fvalue+.%0A++++BIND%28%22label%22+AS+%3Fkind%29%0A++%7D+UNION+%7B%0A++++%3Fs+crm%3AP1_is_identified_by+%3Fn+.%0A++++%3Fn+a+crm%3AE33_E41_Linguistic_Appellation+%3B%0A+++++++crm%3AP190_has_symbolic_content+%3Fvalue+.%0A++++BIND%28%22name%22+AS+%3Fkind%29%0A++%7D+UNION+%7B%0A%3Fs+crm%3AP67i_is_referred_to_by+%3Fb+.%0A%3Fb+crm%3AP2_has_type+%3Chttp%3A%2F%2Fvocab.getty.edu%2Faat%2F300460396%3E+%3B%0A+++crm%3AP190_has_symbolic_content+%3Fvalue+.%0A%0ABIND%28%22hint%22+AS+%3Fkind%29%0A%7D%0A%7D",
+      "headers": {
+        "accept": "application/sparql-results+json",
+        "accept-encoding": "gzip",
+        "user-agent": "Authoritex/3.3.2 (https://github.com/nulib/authoritex; contact: repository@northwestern.edu) req/0.7.4 finch/0.23.0 mint/1.10.2"
+      },
+      "request_body": "",
+      "method": "get"
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\n  \"head\" : {\n    \"vars\" : [ \"kind\", \"s\", \"c\", \"p\", \"value\", \"preferred\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ ]\n  }\n}",
+      "headers": {
+        "server": "envoy",
+        "date": "Fri, 11 Dec 2026 19:12:15 GMT",
+        "content-type": "application/sparql-results+json",
+        "content-length": "123",
+        "x-lodgateway-capabilities": "JSON-LD: 'True', Subaddressing: 'True', Versioning: 'True'",
+        "cache-control": "no-cache",
+        "vary": "Accept-Encoding",
+        "access-control-allow-origin": "*",
+        "x-envoy-upstream-service-time": "22"
+      },
+      "status_code": 200
+    }
+  }
+]

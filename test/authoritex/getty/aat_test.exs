@@ -15,7 +15,18 @@ defmodule Authoritex.Getty.AATTest do
       label: "dollars (paper money)",
       qualified_label: "dollars (paper money)",
       hint: nil,
-      variants: ["dollar (paper money)", "dollar bills", "dollar bill", "Dollars"]
+      variants: [
+        "Dollar",
+        "Dollars",
+        "dollar (paper money)",
+        "dollar bill",
+        "dollar bills",
+        "dollars (papiergeld)",
+        "mei yuan",
+        "mei yüan",
+        "měi yuán",
+        "美元"
+      ]
     ],
     search_result_term: "dollars",
     search_count_term: "paint"

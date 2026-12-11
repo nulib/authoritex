@@ -139,8 +139,14 @@ defmodule Authoritex.GeoNames do
   end
 
   defp parse_geonames_error(%{"status" => %{"value" => 11}}, status), do: status
-  defp parse_geonames_error(%{"status" => %{"message" => message, "value" => error_code}}, status),
-    do: "Status #{status}: #{error_description(to_string(error_code))} (#{to_string(error_code)}). #{message}"
+
+  defp parse_geonames_error(
+         %{"status" => %{"message" => message, "value" => error_code}},
+         status
+       ),
+       do:
+         "Status #{status}: #{error_description(to_string(error_code))} (#{to_string(error_code)}). #{message}"
+
   defp parse_geonames_error(error, status) do
     case Jason.decode(error) do
       {:ok, decoded} -> parse_geonames_error(decoded, status)

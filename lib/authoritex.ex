@@ -4,7 +4,8 @@ defmodule Authoritex do
   defmodule Record do
     @moduledoc false
     @derive Jason.Encoder
-    if Version.match?(System.version(), ">= 1.18.0"), do: @derive JSON.Encoder
+    if Version.match?(System.version(), ">= 1.18.0"), do: @derive(JSON.Encoder)
+
     defstruct [
       :id,
       :label,
@@ -18,7 +19,7 @@ defmodule Authoritex do
   defmodule SearchResult do
     @moduledoc false
     @derive Jason.Encoder
-    if Version.match?(System.version(), ">= 1.18.0"), do: @derive JSON.Encoder
+    if Version.match?(System.version(), ">= 1.18.0"), do: @derive(JSON.Encoder)
     defstruct [:id, :label, :hint]
   end
 
@@ -57,7 +58,9 @@ defmodule Authoritex do
 
   ## Options
 
-  * `:redirect` - controls whether to follow redirects for obsolete terms (default: `false`)
+  * `:redirect` - controls whether to follow redirects for obsolete terms (default: `false`).
+    Only authorities that report replacements (e.g., LOC and FAST) can be redirected; the
+    Getty Vocabularies no longer publish retired records, so fetching one returns `{:error, 404}`.
 
   Examples:
     ```
@@ -78,28 +81,27 @@ defmodule Authoritex do
     iex> Authoritex.fetch("http://fake.authority.org/not-a-real-thing")
     {:error, :unknown_authority}
 
-    iex> Authoritex.fetch("http://vocab.getty.edu/aat/300423926")
+    iex> Authoritex.fetch("http://id.loc.gov/authorities/subjects/sh87003768")
     {:ok,
-      %{
-        id: "http://vocab.getty.edu/aat/300423926",
-        label: "eating fork",
-        qualified_label: "eating fork",
+      %Authoritex.Record{
+        id: "http://id.loc.gov/authorities/subjects/sh87003768",
+        label: "Gaṇeśa (Hindu deity)",
+        qualified_label: "Gaṇeśa (Hindu deity)",
         hint: nil,
-        variants: [],
-        related: [replaced_by: "https://vocab.getty.edu/aat/300043099"]
+        variants: [...],
+        related: [replaced_by: "http://id.loc.gov/authorities/names/n2017065815"]
       }}
 
-    iex> Authoritex.fetch("http://vocab.getty.edu/aat/300423926", redirect: true)
+    iex> Authoritex.fetch("http://id.loc.gov/authorities/subjects/sh87003768", redirect: true)
     {:ok,
-    %Authoritex.Record{
-      id: "http://vocab.getty.edu/aat/300043099",
-      label: "forks (flatware)",
-      qualified_label: "forks (flatware)",
-      hint: nil,
-      variants: ["fork (flatware)", "eating fork", "叉子", "vork", "prakijzers",
-        "Gabeln (Essbestecke)", "tenedor"],
-      related: [replaces: "http://vocab.getty.edu/aat/300423926"]
-    }}
+      %Authoritex.Record{
+        id: "http://id.loc.gov/authorities/names/n2017065815",
+        label: "Gaṇeśa (Hindu deity)",
+        qualified_label: "Gaṇeśa (Hindu deity)",
+        hint: nil,
+        variants: [...],
+        related: [replaces: "http://id.loc.gov/authorities/subjects/sh87003768"]
+      }}
     ```
   """
   @spec fetch(binary(), keyword()) :: {:ok, fetch_result()} | {:error, term()}
