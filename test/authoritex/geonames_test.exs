@@ -17,6 +17,12 @@ defmodule Authoritex.GeoNamesTest do
       qualified_label: "Louisville, Kentucky, United States",
       variants: []
     ],
+    normalize_uris: [
+      "https://sws.geonames.org/4299276/",
+      "https://sws.geonames.org/4299276",
+      "http://sws.geonames.org/4299276/",
+      "http://sws.geonames.org/4299276"
+    ],
     search_result_term: "Kentucky",
     search_count_term: "Kentucky"
 

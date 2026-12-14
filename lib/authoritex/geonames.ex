@@ -64,8 +64,14 @@ defmodule Authoritex.GeoNames do
   end
 
   @impl Authoritex
-  def normalize(@http_uri_base <> _ = id), do: id
-  def normalize(_), do: nil
+  def normalize(id) do
+    uri = with uri <- URI.parse(id),
+               path <- ensure_trailing_slash(uri.path) do
+      %{uri | scheme: "https", port: 443, path: path} |> URI.to_string()
+    end
+
+    if can_resolve?(uri), do: uri, else: nil
+  end
 
   @impl Authoritex
   def search(query, max_results \\ 30) do
@@ -178,6 +184,14 @@ defmodule Authoritex.GeoNames do
     @error_codes
     |> Map.get(code)
   end
+
+  defp ensure_trailing_slash(path) when is_binary(path) do
+    if String.ends_with?(path, "/"),
+      do: path,
+      else: path <> "/"
+  end
+
+  defp ensure_trailing_slash(path), do: path
 
   # coveralls-ignore-start
   defp username do
