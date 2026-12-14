@@ -17,6 +17,13 @@ defmodule Authoritex.Getty.ULANTest do
       hint: "American businessman, 1826-1902",
       variants: ["Potter Palmer"]
     ],
+    normalize_uris: [
+      "http://vocab.getty.edu/ulan/500447664",
+      "https://vocab.getty.edu/ulan/500447664",
+      "https://www.getty.edu/research/vocabularies/ulan/500447664",
+      "https://data.getty.edu/vocab/ulan/500447664",
+      "ulan:500447664"
+    ],
     search_result_term: "potter palmer",
     search_count_term: "palmer"
 

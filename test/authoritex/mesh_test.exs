@@ -9,6 +9,10 @@ defmodule Authoritex.MeSHTest do
       "http://id.nlm.nih.gov/mesh/D009203",
       "https://id.nlm.nih.gov/mesh/D009203"
     ],
+    normalize_uris: [
+      "http://id.nlm.nih.gov/mesh/D009203",
+      "https://id.nlm.nih.gov/mesh/D009203"
+    ],
     bad_uri: "http://id.nlm.nih.gov/mesh/D999999999",
     expected: [
       id: "http://id.nlm.nih.gov/mesh/D009203",

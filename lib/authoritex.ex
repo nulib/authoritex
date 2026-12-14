@@ -50,8 +50,22 @@ defmodule Authoritex do
   @doc "Fetches a label (and optional hint string) for a specified resource"
   @callback fetch(String.t()) :: {:ok, :fetch_result} | {:error, term()}
 
+  @doc "Returns the canonical identifier for a given reconcilable string"
+  @callback normalize(String.t()) :: String.t() | nil
+
   @doc "Returns a list of search results (and optional hints) matching a query"
   @callback search(String.t(), integer()) :: {:ok, list(:search_result)} | {:error, term()}
+
+  @optional_callbacks normalize: 1
+
+  defmacro __using__(_opts) do
+    quote do
+      @behaviour Authoritex
+      @impl Authoritex
+      def normalize(id), do: if(can_resolve?(id), do: id, else: nil)
+      defoverridable normalize: 1
+    end
+  end
 
   @doc """
   Returns term details given an id.
@@ -134,6 +148,36 @@ defmodule Authoritex do
   end
 
   defp maybe_refetch(result, _), do: result
+
+  @doc """
+  Returns the canonical ID for a given string if it can be normalized by any configured authority module.
+
+  Examples:
+    ```
+    iex> Authoritex.normalize("http://vocab.getty.edu/ulan/500023088")
+    "http://vocab.getty.edu/ulan/500023088"
+    iex> Authoritex.normalize("https://vocab.getty.edu/ulan/500023088")
+    "http://vocab.getty.edu/ulan/500023088"
+    iex> Authoritex.normalize("https://data.getty.edu/vocab/ulan/500023088")
+    "http://vocab.getty.edu/ulan/500023088"
+    iex> Authoritex.normalize("https://www.getty.edu/research/vocabularies/ulan/500023088")
+    "http://vocab.getty.edu/ulan/500023088"
+    iex> Authoritex.normalize("http://id.loc.gov/authorities/names/n2025024587")
+    "http://id.loc.gov/authorities/names/n2025024587"
+    iex> Authoritex.normalize("https://id.loc.gov/authorities/names/n2025024587")
+    "http://id.loc.gov/authorities/names/n2025024587"
+    iex> Authoritex.normalize("info:lc/authorities/names/n2025024587")
+    "http://id.loc.gov/authorities/names/n2025024587"
+    iex> Authoritex.normalize("not_an_identifier")
+    nil
+  """
+  @spec normalize(binary()) :: String.t() | nil
+  def normalize(string) do
+    Enum.find_value(authorities(), fn {module, _, _} ->
+      Code.ensure_loaded?(module) and function_exported?(module, :normalize, 1) and
+        module.normalize(string)
+    end)
+  end
 
   @doc """
   Returns search results for a given query.

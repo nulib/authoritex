@@ -13,6 +13,8 @@ defmodule Authoritex.TestCase do
   * `test_uris` -- A list of URIs that should be resolvable by the module, referencing
     the same resource
   * `bad_uri` -- A URI that is in the correct format but does not point to a resource
+  * `normalize_uris` (optional) -- A list of identifiers that `normalize/1` should
+    map to `expected[:id]` (default: `[expected[:id]]`)
   * `expected` -- A keyword list containing the attributes of the resource referenced
     by the `test_uris`.
   * `search_result_term` -- A term or search query that will include the resource
@@ -36,6 +38,7 @@ defmodule Authoritex.TestCase do
             description: use_opts[:description],
             test_uris: use_opts[:test_uris],
             bad_uri: use_opts[:bad_uri],
+            normalize_uris: use_opts[:normalize_uris],
             expected: use_opts[:expected],
             expected_fetch_hint:
               Keyword.get(
@@ -67,6 +70,13 @@ defmodule Authoritex.TestCase do
         end)
 
         refute unquote(module).can_resolve?("info:fake/uri")
+      end
+
+      test "normalize" do
+        (unquote(normalize_uris) || [unquote(expected)[:id]])
+        |> Enum.each(fn uri ->
+          assert unquote(module).normalize(uri) == unquote(expected)[:id]
+        end)
       end
 
       describe "introspection" do

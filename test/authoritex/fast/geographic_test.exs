@@ -16,6 +16,10 @@ defmodule Authoritex.FAST.GeographicTest do
       fetch_hint: nil,
       variants: ["Great Lakes States"]
     ],
+    normalize_uris: [
+      "http://id.worldcat.org/fast/1245743",
+      "fst01245743"
+    ],
     search_result_term: "great lake states",
     search_count_term: "great lake",
     default_results: 20,

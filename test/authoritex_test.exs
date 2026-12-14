@@ -3,6 +3,33 @@ defmodule AuthoritexTest do
   use ExVCR.Mock, adapter: ExVCR.Adapter.Finch
   alias Authoritex.{Record, SearchResult}
 
+  doctest Authoritex, only: [normalize: 1]
+
+  defmodule LegacyAuthority do
+    @behaviour Authoritex
+    def can_resolve?(_), do: true
+    def code, do: "legacy"
+    def description, do: "Legacy authority without normalize/1"
+    def fetch(_), do: {:error, 404}
+    def search(_, _), do: {:ok, []}
+  end
+
+  describe "normalize/1" do
+    test "rejects strings that merely resemble an identifier" do
+      for junk <- ["fsomething", "fst", "12345", "ulan:", "https://example.com/ulan/1"] do
+        assert Authoritex.normalize(junk) == nil, "expected nil for #{inspect(junk)}"
+      end
+    end
+
+    test "skips configured authorities that don't implement normalize/1" do
+      original = Application.get_env(:authoritex, :authorities)
+      Application.put_env(:authoritex, :authorities, [LegacyAuthority | original])
+      on_exit(fn -> Application.put_env(:authoritex, :authorities, original) end)
+
+      assert Authoritex.normalize("ulan:500447664") == "http://vocab.getty.edu/ulan/500447664"
+    end
+  end
+
   describe "authorities/0" do
     test "authorities configured" do
       assert Authoritex.authorities() |> length() > 0

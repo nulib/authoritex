@@ -17,6 +17,12 @@ defmodule Authoritex.Getty.TGNTest do
       hint: "Cook, Illinois, United States",
       variants: []
     ],
+    normalize_uris: [
+      "http://vocab.getty.edu/tgn/2236134",
+      "https://vocab.getty.edu/tgn/2236134",
+      "https://www.getty.edu/research/vocabularies/tgn/2236134",
+      "https://data.getty.edu/vocab/tgn/2236134"
+    ],
     search_result_term: "chicago river",
     search_count_term: "chicago"
 

@@ -10,7 +10,7 @@ defmodule Authoritex.FAST.Base do
             http_uri: "http://id.worldcat.org/fast",
             assign_id: "fs"
           ] do
-      @behaviour Authoritex
+      use Authoritex
 
       alias Authoritex.HTTP.Client, as: HttpClient
 
@@ -65,6 +65,16 @@ defmodule Authoritex.FAST.Base do
         end
         |> Authoritex.fetch_result()
       end
+
+      @impl Authoritex
+      def normalize(
+            "https://" <> unquote(String.replace_prefix(http_uri, "http://", "")) <> "/" <> id
+          ),
+          do: normalize_fast_id(id)
+
+      def normalize(unquote(http_uri) <> "/" <> id), do: normalize_fast_id(id)
+      def normalize(unquote(assign_id) <> _ = id), do: normalize_fast_id(id)
+      def normalize(_), do: nil
 
       @impl Authoritex
       def search(query, max_results \\ 20) do
@@ -142,6 +152,12 @@ defmodule Authoritex.FAST.Base do
         query
         |> String.replace(~r/\-|\(|\)|:/, "")
         |> URI.encode()
+      end
+
+      defp normalize_fast_id(id) do
+        if Regex.match?(~r/^(fst?)?0*\d+$/, id),
+          do: uri_id_for_fast_id(unquote(http_uri), id),
+          else: nil
       end
 
       defp uri_id_for_fast_id(base_uri, [fast_id]), do: uri_id_for_fast_id(base_uri, fast_id)

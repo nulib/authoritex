@@ -15,6 +15,10 @@ defmodule Authoritex.LOC.LanguagesTest do
       hint: nil,
       variants: []
     ],
+    normalize_uris: [
+      "http://id.loc.gov/vocabulary/languages/ang",
+      "info:lc/vocabulary/languages/ang"
+    ],
     search_result_term: "english",
     search_count_term: ""
 end

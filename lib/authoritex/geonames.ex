@@ -1,6 +1,6 @@
 defmodule Authoritex.GeoNames do
   @moduledoc "Authoritex implementation for GeoNames webservice"
-  @behaviour Authoritex
+  use Authoritex
 
   alias Authoritex.HTTP.Client, as: HttpClient
 
@@ -62,6 +62,10 @@ defmodule Authoritex.GeoNames do
     end
     |> Authoritex.fetch_result()
   end
+
+  @impl Authoritex
+  def normalize(@http_uri_base <> _ = id), do: id
+  def normalize(_), do: nil
 
   @impl Authoritex
   def search(query, max_results \\ 30) do

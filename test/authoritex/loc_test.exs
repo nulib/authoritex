@@ -17,6 +17,10 @@ defmodule Authoritex.LOCTest do
       hint: nil,
       variants: []
     ],
+    normalize_uris: [
+      "http://id.loc.gov/vocabulary/organizations/iehs",
+      "info:lc/vocabulary/organizations/iehs"
+    ],
     search_result_term: "evanston township high",
     search_count_term: "high school"
 end

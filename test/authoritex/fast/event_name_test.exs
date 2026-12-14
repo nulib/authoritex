@@ -20,6 +20,10 @@ defmodule Authoritex.FAST.EventNameTest do
         "WHCLIS"
       ]
     ],
+    normalize_uris: [
+      "http://id.worldcat.org/fast/1405606",
+      "fst001405606"
+    ],
     search_result_term: "Library and Information",
     search_count_term: "Library and Information",
     default_results: 20,

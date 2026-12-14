@@ -35,8 +35,6 @@ defmodule Authoritex.Getty.Base do
 
   alias Authoritex.HTTP.Client, as: HttpClient
 
-  require Logger
-
   @sparql_endpoint "https://data.getty.edu/vocab/sparql"
   @reconciliation_endpoint "https://services.getty.edu/vocab/reconcile/"
 
@@ -54,11 +52,18 @@ defmodule Authoritex.Getty.Base do
             description: use_opts[:description],
             name: use_opts[:name] || use_opts[:description]
           ] do
-      @behaviour Authoritex
+      use Authoritex
 
       @http_uri "http://vocab.getty.edu/#{subauthority}/"
       @prefix "#{subauthority}:"
       @vocabulary_name name
+
+      @normalize_prefixes [
+        "http://vocab.getty.edu/#{subauthority}/",
+        "https://vocab.getty.edu/#{subauthority}/",
+        "https://data.getty.edu/vocab/#{subauthority}/",
+        "https://www.getty.edu/research/vocabularies/#{subauthority}/"
+      ]
 
       @impl Authoritex
       def can_resolve?(@http_uri <> _id), do: true
@@ -80,6 +85,19 @@ defmodule Authoritex.Getty.Base do
       @impl Authoritex
       def fetch(@prefix <> id), do: fetch(@http_uri <> id)
       def fetch(id), do: Authoritex.Getty.Base.fetch(id, __MODULE__)
+
+      @impl Authoritex
+      def normalize(@prefix <> id) when id != "", do: @http_uri <> id
+
+      def normalize(id) when is_binary(id) do
+        Enum.find_value(@normalize_prefixes, fn prefix ->
+          if String.starts_with?(id, prefix) and id != prefix,
+            do: String.replace_prefix(id, prefix, @http_uri),
+            else: nil
+        end)
+      end
+
+      def normalize(_), do: nil
 
       @impl Authoritex
       def search(query, max_results \\ 30) do
@@ -301,8 +319,6 @@ defmodule Authoritex.Getty.Base do
     query =
       (@sparql_prefixes <> query)
       |> String.trim()
-
-    Logger.debug("SPARQL query:\n#{query}")
 
     @sparql_endpoint
     |> HttpClient.get(

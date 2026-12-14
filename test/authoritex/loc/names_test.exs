@@ -15,6 +15,10 @@ defmodule Authoritex.LOC.NamesTest do
       hint: nil,
       variants: []
     ],
+    normalize_uris: [
+      "http://id.loc.gov/authorities/names/no2011087251",
+      "info:lc/authorities/names/no2011087251"
+    ],
     search_result_term: "valim",
     search_count_term: "smith"
 end

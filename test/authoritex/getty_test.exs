@@ -15,6 +15,12 @@ defmodule Authoritex.GettyTest do
       hint: "Union List of Artist Names",
       variants: []
     ],
+    normalize_uris: [
+      "http://vocab.getty.edu/ulan/500311625",
+      "https://vocab.getty.edu/ulan/500311625",
+      "https://www.getty.edu/research/vocabularies/ulan/500311625",
+      "https://data.getty.edu/vocab/ulan/500311625"
+    ],
     search_result_term: "museum of modern art",
     search_count_term: "modern"
 

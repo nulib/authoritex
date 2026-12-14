@@ -34,6 +34,10 @@ defmodule Authoritex.FAST.BaseTest do
         "Northwestern University (Evanston, Ill.). Library. Melville J. Herskovits Library of African Studies"
       ]
     ],
+    normalize_uris: [
+      "http://id.worldcat.org/fast/521479",
+      "fst00521479"
+    ],
     search_result_term: "herskovits library of african studies",
     search_count_term: "test",
     default_results: 20,

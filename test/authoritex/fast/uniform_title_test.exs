@@ -23,6 +23,10 @@ defmodule Authoritex.FAST.UniformTitleTest do
         "Life of Benjamin Franklin (Franklin, Benjamin)"
       ]
     ],
+    normalize_uris: [
+      "http://id.worldcat.org/fast/1356244",
+      "fst01356244"
+    ],
     search_result_term: "benjamin franklin",
     search_count_term: "test",
     default_results: 20,

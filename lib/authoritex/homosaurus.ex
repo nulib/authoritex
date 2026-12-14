@@ -1,6 +1,6 @@
 defmodule Authoritex.Homosaurus do
   @moduledoc "Authoritex implementation for Homosaurus linked data vocabulary"
-  @behaviour Authoritex
+  use Authoritex
 
   alias Authoritex.HTTP.Client, as: HttpClient
 
