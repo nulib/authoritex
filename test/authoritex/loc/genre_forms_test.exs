@@ -18,6 +18,10 @@ defmodule Authoritex.LOC.GenreFormsTest do
         "Traditional literature"
       ]
     ],
+    normalize_uris: [
+      "http://id.loc.gov/authorities/genreForms/gf2014026342",
+      "info:lc/authorities/genreForms/gf2014026342"
+    ],
     search_result_term: "folk",
     search_count_term: "folk",
     default_results: 15,

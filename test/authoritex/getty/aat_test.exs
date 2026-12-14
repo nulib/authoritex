@@ -28,6 +28,12 @@ defmodule Authoritex.Getty.AATTest do
         "美元"
       ]
     ],
+    normalize_uris: [
+      "http://vocab.getty.edu/aat/300265149",
+      "https://vocab.getty.edu/aat/300265149",
+      "https://www.getty.edu/research/vocabularies/aat/300265149",
+      "https://data.getty.edu/vocab/aat/300265149"
+    ],
     search_result_term: "dollars",
     search_count_term: "paint"
 end

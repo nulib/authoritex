@@ -21,6 +21,10 @@ defmodule Authoritex.FAST.CorporateNameTest do
         "Charles Deering Library (Evanston, Ill.)"
       ]
     ],
+    normalize_uris: [
+      "http://id.worldcat.org/fast/534726",
+      "fst00534726"
+    ],
     search_result_term: "Charles Deering Library",
     search_count_term: "test",
     default_results: 20,

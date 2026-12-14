@@ -65,7 +65,11 @@ and `Authoritex.fetch/1`.
 
 ## Implementing Additional Authorities
 
-* Create a module implementing the `Authoritex` behaviour
+* Create a module that calls `use Authoritex` (which declares the `Authoritex`
+  behaviour and provides a default `normalize/1`), and implement its callbacks.
+  Override `normalize/1` if your authority accepts several forms of the same
+  identifier (e.g., `https` vs. `http`, or a short prefix) so they map to one
+  canonical URI
 * Create a test module using the `Authoritex.TestCase` module
 * `Authoritex` uses `ExVCR` to cache HTTP requests in the
   test suite. If you're seeing unexpected results during development,

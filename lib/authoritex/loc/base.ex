@@ -5,6 +5,10 @@ defmodule Authoritex.LOC.Base do
   # * Language of labels
   # * Stemming/wildcards during search (e.g., "English" vs. "englis" vs. "eng")
 
+  @http_prefix "http://id.loc.gov"
+  @https_prefix "https://id.loc.gov"
+  @info_prefix "info:lc"
+
   defmacro __using__(use_opts) do
     {suffix, query_filter} =
       if is_nil(use_opts[:subauthority]) do
@@ -20,11 +24,12 @@ defmodule Authoritex.LOC.Base do
             lc_code: use_opts[:code],
             lc_desc: use_opts[:description],
             subauthority: use_opts[:subauthority],
-            http_uri: "http://id.loc.gov#{suffix}",
-            info_uri: "info:lc#{suffix}",
+            http_uri: "#{@http_prefix}#{suffix}",
+            https_uri: "#{@https_prefix}#{suffix}",
+            info_uri: "#{@info_prefix}#{suffix}",
             query_filter: query_filter
           ] do
-      @behaviour Authoritex
+      use Authoritex
 
       alias Authoritex.HTTP.Client, as: HttpClient
 
@@ -57,6 +62,12 @@ defmodule Authoritex.LOC.Base do
           |> Authoritex.fetch_result()
         end
       end
+
+      @impl Authoritex
+      def normalize(unquote(http_uri) <> "/" <> _ = id), do: id
+      def normalize(unquote(https_uri) <> "/" <> id), do: unquote(http_uri) <> "/" <> id
+      def normalize(unquote(info_uri) <> "/" <> id), do: unquote(http_uri) <> "/" <> id
+      def normalize(_), do: nil
 
       @impl Authoritex
       def search(query, max_results \\ 30) do

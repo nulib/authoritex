@@ -26,6 +26,10 @@ defmodule Authoritex.LOC.BaseTest do
         "Paper cut-out animation films"
       ]
     ],
+    normalize_uris: [
+      "http://id.loc.gov/authorities/genreForms/gf2011026181",
+      "info:lc/authorities/genreForms/gf2011026181"
+    ],
     search_result_term: "paper",
     search_count_term: ""
 

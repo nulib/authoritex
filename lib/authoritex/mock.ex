@@ -40,7 +40,7 @@ defmodule Authoritex.Mock do
     {:error, 500}
     ```
   """
-  @behaviour Authoritex
+  use Authoritex
 
   @impl Authoritex
   def code, do: "mock"

@@ -1,6 +1,6 @@
 defmodule Authoritex.MeSH do
   @moduledoc "Authoritex implementation for NLM Medical Subject Headings (MeSH) descriptors"
-  @behaviour Authoritex
+  use Authoritex
 
   alias Authoritex.HTTP.Client, as: HttpClient
 
@@ -47,6 +47,11 @@ defmodule Authoritex.MeSH do
   def can_resolve?(@http_uri_base <> "D" <> _), do: true
   def can_resolve?("https://id.nlm.nih.gov/mesh/D" <> _), do: true
   def can_resolve?(_), do: false
+
+  @impl Authoritex
+  def normalize(@http_uri_base <> "D" <> _ = id), do: id
+  def normalize("https://id.nlm.nih.gov/mesh/D" <> rest), do: @http_uri_base <> "D" <> rest
+  def normalize(_), do: nil
 
   @impl Authoritex
   def code, do: "mesh"

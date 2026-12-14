@@ -7,7 +7,7 @@ defmodule Authoritex.Getty do
   result's hint) and delegates fetches to the appropriate vocabulary's module.
   """
 
-  @behaviour Authoritex
+  use Authoritex
 
   alias Authoritex.Getty.{AAT, Base, TGN, ULAN}
 
@@ -28,6 +28,11 @@ defmodule Authoritex.Getty do
       nil -> {:error, "Cannot determine subauthority for #{id}"}
       mod -> mod.fetch(id)
     end
+  end
+
+  @impl Authoritex
+  def normalize(id) do
+    Enum.find_value(@subauthorities, & &1.normalize(id))
   end
 
   @impl Authoritex

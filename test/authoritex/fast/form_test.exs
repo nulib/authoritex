@@ -23,6 +23,10 @@ defmodule Authoritex.FAST.FormTest do
         "Museum exhibition catalogs"
       ]
     ],
+    normalize_uris: [
+      "http://id.worldcat.org/fast/1424028",
+      "fst01424028"
+    ],
     search_result_term: "art ex",
     search_count_term: "art",
     default_results: 20,

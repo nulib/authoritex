@@ -30,6 +30,10 @@ defmodule Authoritex.FAST.TopicalTest do
         "Vocabularies, Structured (Subject headings)"
       ]
     ],
+    normalize_uris: [
+      "http://id.worldcat.org/fast/1136458",
+      "fst01136458"
+    ],
     search_result_term: "subject authorities",
     search_count_term: "authorities",
     default_results: 20,

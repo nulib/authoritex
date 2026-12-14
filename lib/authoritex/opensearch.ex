@@ -78,7 +78,7 @@ defmodule Authoritex.OpenSearch do
           ] do
       alias Authoritex.HTTP
 
-      @behaviour Authoritex
+      use Authoritex
 
       @impl Authoritex
       def can_resolve?(unquote(uri_prefix) <> _id), do: true

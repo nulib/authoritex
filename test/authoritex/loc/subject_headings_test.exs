@@ -23,6 +23,10 @@ defmodule Authoritex.LOC.SubjectHeadingsTest do
         "Library authority files"
       ]
     ],
+    normalize_uris: [
+      "http://id.loc.gov/authorities/subjects/sh85009792",
+      "info:lc/authorities/subjects/sh85009792"
+    ],
     search_result_term: "authority",
     search_count_term: "authority"
 

@@ -22,6 +22,10 @@ defmodule Authoritex.FAST.PersonalTest do
         "Tyui, Melbil, 1851-1931"
       ]
     ],
+    normalize_uris: [
+      "http://id.worldcat.org/fast/41002",
+      "fst00041002"
+    ],
     search_result_term: "dewey, m",
     search_count_term: "dewey, m",
     default_results: 17,
